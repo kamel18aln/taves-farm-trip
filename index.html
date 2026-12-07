@@ -36,6 +36,14 @@ body{
 img{display:block;max-width:100%}
 a{color:inherit;text-underline-offset:4px}
 .wrap{width:min(1120px,90vw);margin:0 auto;position:relative}
+/* tablets and small laptops: keep side lanes for the tractor road, like on a big screen */
+@media (min-width:761px){
+  :root{--gut:clamp(108px,11vw,170px)}
+  .wrap{width:min(1120px,calc(100% - 2 * var(--gut)))}
+  html #tractor{width:clamp(100px,calc(11vw - 6px),160px);z-index:20}
+}
+/* upright tablets: a landscape-shaped opening scene instead of a tall one */
+@media (min-width:761px) and (orientation:portrait){html .hero{height:max(640px,78vw);min-height:0}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* ---------- top bar ---------- */
@@ -145,8 +153,8 @@ a{color:inherit;text-underline-offset:4px}
 @keyframes tpop{from{transform:translateX(var(--bx)) translateY(6px) scale(.85)}}
 /* stop 7: everyone meets by their pins */
 #kamel.faceR .kbody{transform:none}
-.person{position:relative}
-.buddy-slot{position:absolute;top:112px;left:calc(50% - 115px - 62px);width:60px;height:110px;pointer-events:none}
+.person{position:relative;--dw:min(230px,calc(100% - 60px))}
+.buddy-slot{position:absolute;top:calc(var(--dw) * .49);left:calc(50% - var(--dw) / 2 - 58px);width:60px;height:110px;pointer-events:none}
 .buddy-slot .who{position:absolute;inset:0;opacity:0;transform:translateX(-60px)}
 .buddy-slot .who svg{display:block;width:100%;height:auto;overflow:visible}
 .buddy-slot .lg{animation:none}
@@ -329,7 +337,7 @@ a{color:inherit;text-underline-offset:4px}
 /* stop 7: people */
 .people{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
 .person{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
-.person .disc{margin-bottom:34px;width:min(230px,100%);aspect-ratio:1;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--paper);box-shadow:0 16px 30px rgba(0,0,0,.35);overflow:hidden;display:flex;align-items:center;justify-content:center;border:10px solid var(--paper);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.person .disc{margin-bottom:34px;width:var(--dw);aspect-ratio:1;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--paper);box-shadow:0 16px 30px rgba(0,0,0,.35);overflow:hidden;display:flex;align-items:center;justify-content:center;border:10px solid var(--paper);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .person .disc > *{transform:rotate(45deg) scale(1.42)}
 .person .disc img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .person .disc > img{transform:rotate(45deg) scale(1.12) translateY(4%)}
@@ -392,7 +400,7 @@ a{color:inherit;text-underline-offset:4px}
 .fun5 .tk .lg{animation:none}
 .fun5 .tk .walkbob{display:block}
 .fun5 .gob{position:absolute;left:0;top:0;font-family:var(--hand);font-size:1.25rem;color:var(--paper);background:var(--barn-dk);padding:1px 10px 3px;border-radius:10px;white-space:nowrap;transform-origin:20% 100%;animation:yell .4s ease-in-out infinite alternate}
-@media (max-width:760px){.fun5{height:300px}.fun5 .bob5{left:0;bottom:120px;transform:scale(.85);transform-origin:0 100%}.fun5 .crate5{right:0;transform:scale(.85);transform-origin:100% 100%}}
+@media (max-width:900px){.fun5{height:300px}.fun5 .bob5{left:0;bottom:120px;transform:scale(.85);transform-origin:0 100%}.fun5 .crate5{right:0;transform:scale(.85);transform-origin:100% 100%}}
 /* stop 6 meadow: sheep hop the fence (count them!), a mini horse parade, a dancing llama */
 .fun6{position:relative;height:200px;margin:30px 0 0;overflow:hidden}
 .fun6 .lane{position:absolute;left:0;right:0;bottom:6px;height:28px;border-radius:50%;background:rgba(59,42,26,.18)}
@@ -1232,7 +1240,7 @@ function buildRoute(){
   const N = 1400; LUT = [];
   for (let i = 0; i <= N; i++) { const s = L*i/N, p = pDots.getPointAtLength(s); LUT.push({ s, x: p.x, y: p.y }); }
   pinLens = pins.map(({ el, y }) => { const q = LUT.find(q => q.y >= y) || LUT[LUT.length-1]; return { el, s: q.s }; });
-  tractor.classList.toggle('under', W < 1200);
+  tractor.classList.toggle('under', W < 761);
   onScroll();
 }
 let curV = 0, curS = -1, targetS = 0, curTilt = 0, curDir = 1, ticking = false, lastT = 0;
