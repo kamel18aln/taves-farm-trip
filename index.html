@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Trip to Taves Family Farms: the Map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Baloo+2:wght@500;600;700;800&family=Gochi+Hand&display=swap" rel="stylesheet">
+<style>
+:root{
+  --grass:#7cc04b; --grass-dk:#5e9d34; --grass-lt:#93d061;
+  --barn:#c8352b; --barn-dk:#962219;
+  --pumpkin:#f08a24; --sun:#ffd447;
+  --sky:#8fd3f4; --sky-lt:#d4f0fb;
+  --paper:#fff4d6; --soil:#3b2a1a; --soil-2:#5a4128;
+  --wood:#82501f; --wood-dk:#5c3816;
+  --display:"Bagel Fat One","Baloo 2",system-ui,sans-serif;
+  --body:"Baloo 2",system-ui,sans-serif;
+  --hand:"Gochi Hand","Baloo 2",cursive;
+  --shadow:0 10px 22px rgba(0,0,0,.22);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body);font-weight:500;font-size:18px;line-height:1.55;color:var(--soil);
+  background-color:var(--grass);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cg fill='none' stroke='%235e9d34' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M20 40l-3-9M24 40l1-11M28 40l4-8'/%3E%3Cpath d='M120 30l-3-8M124 30l1-10M128 30l4-7'/%3E%3Cpath d='M70 120l-3-9M74 120l1-11M78 120l4-8'/%3E%3Cpath d='M150 150l-3-8M154 150l1-10M158 150l4-7'/%3E%3C/g%3E%3Cg fill='%2393d061'%3E%3Ccircle cx='95' cy='70' r='3'/%3E%3Ccircle cx='30' cy='150' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+  overflow-x:hidden;
+}
+::selection{background:var(--sun);color:var(--soil)}
+:focus-visible{outline:3px dashed var(--barn);outline-offset:4px;border-radius:6px}
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--grass-dk)}
+::-webkit-scrollbar-thumb{background:var(--barn);border-radius:99px;border:3px solid var(--grass-dk)}
+img{display:block;max-width:100%}
+a{color:inherit;text-underline-offset:4px}
+.wrap{width:min(1120px,90vw);margin:0 auto;position:relative}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;top:14px;left:14px;right:14px;z-index:60;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+.topbar > *{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:8px;background:var(--paper);padding:6px 16px 6px 8px;border-radius:99px;text-decoration:none;font-weight:800;box-shadow:var(--shadow)}
+.brand svg{width:30px;height:30px}
+.official{background:var(--barn);color:#fff;text-decoration:none;font-weight:800;padding:8px 18px;border-radius:99px;box-shadow:var(--shadow);transition:transform .2s}
+.official:hover{transform:translateY(-2px) rotate(-2deg)}
+
+/* stop rail */
+.rail{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:55;display:flex;gap:12px;background:rgba(59,42,26,.82);padding:10px 16px 8px;border-radius:99px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.rail a{position:relative;width:34px;height:34px;display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--soil)}
+.rail a::before{content:"";position:absolute;inset:0;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--paper);transition:background .3s,transform .3s}
+.rail a span{position:relative;font-weight:800;font-size:.85rem}
+.rail a.on{color:#fff}
+.rail a.on::before{background:var(--barn);transform:rotate(-45deg) scale(1.18)}
+.rail a:hover::before{background:var(--sun)}
+.rail a .tip{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--soil);color:var(--paper);font-style:normal;font-size:.85rem;padding:3px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.rail a:hover .tip,.rail a:focus-visible .tip{opacity:1}
+@media (max-width:900px){.rail{display:none}}
+
+/* ---------- HERO (drawn landscape) ---------- */
+.hero{position:relative;height:100vh;min-height:640px;max-height:1000px;overflow:hidden;background:linear-gradient(#7fcdf2,#cdeffb 70%)}
+.hero svg.land{position:absolute;inset:0;width:100%;height:100%}
+.layer{will-change:transform}
+.cloud{animation:drift linear infinite}
+@keyframes drift{from{transform:translateX(-300px)}to{transform:translateX(1800px)}}
+.bird{animation:fly 22s linear infinite}
+@keyframes fly{from{transform:translate(-120px,0)}50%{transform:translate(760px,-40px)}to{transform:translate(1600px,10px)}}
+.wing{animation:flap .35s ease-in-out infinite alternate;transform-origin:center}
+@keyframes flap{to{transform:scaleY(.3)}}
+.blades{transform-origin:1248px 438px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.smoke circle{animation:smoke 4s ease-out infinite;opacity:0}
+.smoke circle:nth-child(2){animation-delay:1.3s}.smoke circle:nth-child(3){animation-delay:2.6s}
+@keyframes smoke{0%{opacity:.7;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(20px,-70px) scale(1.8)}}
+.hero-title{position:absolute;left:50%;top:14%;transform:translateX(-50%);text-align:center;z-index:5;width:min(920px,92vw)}
+.ribbon{position:relative;display:inline-block;background:var(--barn);color:#fff;padding:16px 46px 20px;border-radius:12px;box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:22px;width:44px;height:100%;background:var(--barn-dk);z-index:-1}
+.ribbon::before{left:-30px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,30% 50%)}
+.ribbon::after{right:-30px;clip-path:polygon(0 0,100% 0,70% 50%,100% 100%,0 100%)}
+.ribbon h1{font-family:var(--display);font-weight:400;font-size:clamp(2.2rem,6.4vw,5.4rem);line-height:1;letter-spacing:.01em;text-shadow:0 4px 0 var(--barn-dk)}
+.ribbon h1 span{display:block;font-size:max(.46em,1.25rem);color:var(--paper);text-shadow:none;margin-bottom:4px}
+.hero-sub{margin-top:26px;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.hero-sub span{background:var(--paper);padding:5px 14px;border-radius:99px;font-weight:700;box-shadow:var(--shadow)}
+.start-sign{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:5;text-decoration:none;display:flex;flex-direction:column;align-items:center}
+.board{background:var(--wood);color:var(--paper);font-family:var(--display);font-size:1.5rem;padding:10px 28px 12px;border-radius:10px;box-shadow:inset 0 -6px 0 var(--wood-dk),0 10px 22px rgba(0,0,0,.3);position:relative;transition:transform .25s}
+.board::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(255,244,214,.35);border-radius:6px;pointer-events:none}
+.start-sign:hover .board{transform:rotate(-3deg) scale(1.05)}
+.post{width:12px;height:44px;background:var(--wood-dk);border-radius:0 0 4px 4px}
+.start-sign .arrow{animation:nudge 1.4s ease-in-out infinite;display:inline-block}
+/* opening scene animals */
+.hgoat{position:absolute;left:calc(50% + 128px);bottom:calc(7% + 46px);width:88px;z-index:6;pointer-events:none}
+.hgbody{display:block;transform:scaleX(-1)}
+.hgbody svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;animation:gstomp 1.2s ease-in-out infinite}
+.hgbody .lg{animation:none}
+.hgbody .hd{animation:nod 1.2s ease-in-out infinite}
+.hgbody .pointleg{transform-box:fill-box;transform-origin:50% 8%;animation:pointing 1.2s ease-in-out infinite}
+@keyframes pointing{0%,100%{transform:rotate(-88deg)}50%{transform:rotate(-104deg)}}
+@keyframes nod{0%,100%{transform:rotate(0)}50%{transform:rotate(-8deg)}}
+@keyframes gstomp{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.hsay{position:absolute;bottom:calc(100% + 6px);left:-10px;transform:rotate(3deg);white-space:nowrap;background:var(--paper);color:var(--soil);font-weight:800;font-size:15px;padding:5px 12px;border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.2);animation:hsay 3s ease-in-out infinite}
+.hsay::after{content:"";position:absolute;left:34px;top:100%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--paper)}
+@keyframes hsay{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-2deg) translateY(-3px)}}
+.hero .peck{transform-box:fill-box;transform-origin:30% 100%;animation:peck 1.8s ease-in-out infinite}
+.hero .peck.p2{animation-delay:-.9s}
+@keyframes peck{0%,40%,100%{transform:rotate(0)}50%,60%{transform:rotate(28deg)}70%{transform:rotate(0)}80%{transform:rotate(26deg)}}
+.hero .hrun{animation:hrun 14s linear infinite}
+.hero .hrun .hflip{transform-box:fill-box;transform-origin:50% 50%;animation:face 14s step-end infinite}
+@keyframes hrun{0%{transform:translateX(0)}50%{transform:translateX(150px)}100%{transform:translateX(0)}}
+.hero .hroll{transform-box:fill-box;transform-origin:50% 90%;animation:hroll 4s ease-in-out infinite}
+@keyframes hroll{0%,70%,100%{transform:translateY(0)}78%{transform:translateY(-16px)}86%{transform:translateY(0)}92%{transform:translateY(-8px)}}
+@media (max-width:760px){.hgoat{left:calc(50% + 96px);width:58px;bottom:calc(7% + 40px)}.hsay{font-size:12px;padding:4px 8px;left:auto;right:-4px}.hsay::after{left:auto;right:30px}}
+@keyframes nudge{50%{transform:translateY(6px)}}
+
+/* ---------- MAP / route ---------- */
+.map{position:relative}
+#route{position:absolute;left:0;top:0;width:100%;pointer-events:none;z-index:1;overflow:visible}
+#route .dots{fill:none;stroke:var(--paper);stroke-width:5;stroke-linecap:round;stroke-dasharray:2 16;opacity:.85}
+#route .trail{fill:none;stroke:var(--soil-2);stroke-width:14;stroke-linecap:round;opacity:.55}
+#route .trail2{fill:none;stroke:var(--paper);stroke-width:3;stroke-dasharray:14 12;stroke-linecap:round}
+#tractor{position:absolute;left:0;top:0;width:160px;z-index:3;pointer-events:none;will-change:transform}
+#tractor .flip{transition:transform .35s}
+#tractor.under{width:120px}
+.wheel{transform-box:fill-box;transform-origin:center}
+.puffs circle{opacity:0}
+#tractor.driving .puffs circle{animation:smoke 1.8s ease-out infinite}
+/* friends around the farm: Mishel (stop 4) and Gurkamal (stop 5) */
+.cameo{position:absolute;top:-64px;height:150px;width:min(360px,40%);pointer-events:none;z-index:1}
+.cameo.left{left:0}.cameo.rightside{right:0}
+.cameo .path{position:absolute;left:0;right:0;bottom:-4px;height:16px;border-radius:50%;background:rgba(59,42,26,.18)}
+.cameo .stroller{position:absolute;bottom:0;animation:pace 16s linear infinite;--w:66px}
+.cameo .stroller .face{display:block;animation:face 16s step-end infinite}
+.cameo svg{display:block;width:var(--w,66px);height:auto;overflow:visible}
+.cameo .name{position:absolute;bottom:calc(100% - 6px);left:50%;transform:translateX(-50%);font-family:var(--hand);font-size:1.15rem;color:var(--soil);white-space:nowrap}
+.cameo .stand{position:absolute;bottom:0;right:22%;--w:70px}
+.cameo .barrel{position:absolute;bottom:0;right:calc(22% + 78px);width:56px}
+.gthumb{transform-box:view-box;transform-origin:44px 52px;animation:thumb 1.6s ease-in-out infinite}
+@keyframes thumb{0%,40%,100%{transform:rotate(0)}10%,30%{transform:rotate(-10deg) translateY(-2px)}20%{transform:rotate(4deg)}}
+.gbounce{animation:gbounce 1.6s ease-in-out infinite}
+@keyframes gbounce{10%,30%{transform:translateY(-3px)}}
+@media (max-width:760px){.cameo{position:relative;top:auto;width:100%;height:130px;margin:-14px 0 18px}.cameo .stand{right:30%}.cameo .barrel{right:calc(30% + 78px)}}
+/* Kamel's little comments while driving */
+#tractor .tbubble{position:absolute;bottom:calc(100% + 4px);left:50%;--bx:-50%;background:var(--paper);color:var(--soil);font-weight:800;font-size:17px;line-height:1.3;padding:7px 14px;border-radius:13px;white-space:nowrap;box-shadow:0 6px 14px rgba(0,0,0,.22);opacity:0;transform:translateX(var(--bx));transition:opacity .25s;pointer-events:none}
+#tractor .tbubble.show{opacity:1;animation:tpop .3s cubic-bezier(.2,1.5,.4,1)}
+@keyframes tpop{from{transform:translateX(var(--bx)) translateY(6px) scale(.85)}}
+/* stop 7: everyone meets by their pins */
+#kamel.faceR .kbody{transform:none}
+.person{position:relative}
+.buddy-slot{position:absolute;top:112px;left:calc(50% - 115px - 62px);width:60px;height:110px;pointer-events:none}
+.buddy-slot .who{position:absolute;inset:0;opacity:0;transform:translateX(-60px)}
+.buddy-slot .who svg{display:block;width:100%;height:auto;overflow:visible}
+.buddy-slot .lg{animation:none}
+.people.here .buddy-slot .who{opacity:1;transform:none;transition:transform 1.6s ease-out,opacity .4s}
+.people.here .buddy-slot .lg{animation:leg .5s ease-in-out 3 alternate}
+.buddy-slot .say{position:absolute;bottom:calc(100% + 10px);right:-6px;width:max-content;max-width:170px;text-align:center;transform-origin:85% 100%;transform:scale(.8);opacity:0;background:var(--paper);color:var(--soil);font-weight:800;font-size:17px;line-height:1.25;padding:7px 13px;border-radius:13px;box-shadow:0 6px 14px rgba(0,0,0,.22);transition:opacity .2s,transform .2s;z-index:2}
+.buddy-slot .say::after{content:"";position:absolute;right:18px;top:100%;border:7px solid transparent;border-top-color:var(--paper)}
+.buddy-slot .say.on{opacity:1;transform:none;transition:opacity .3s,transform .3s cubic-bezier(.2,1.5,.4,1)}
+.buddy-slot .say.bye{--sd:0s}
+.person:first-child .buddy-slot .say{max-width:150px}
+@media (max-width:760px){.buddy-slot .say{right:auto;left:-8px;max-width:84px;font-size:13px;padding:5px 8px;transform-origin:15% 100%}.buddy-slot .say::after{right:auto;left:14px}}
+/* dancing by the photos */
+.people.dance .buddy-slot .who svg,#kamel.dance .kbody svg{transform-origin:50% 100%;animation:dance .45s ease-in-out infinite alternate}
+.people.dance .buddy-slot:nth-child(odd) .who svg{animation-delay:-.2s}
+#kamel.dance .ka.a,#kamel.dance .ka.b{animation:kwave .45s ease-in-out infinite}
+#kamel.dance .ka.b{animation-delay:-.22s}
+@keyframes dance{0%{transform:translateY(0) rotate(-7deg)}100%{transform:translateY(-7px) rotate(7deg)}}
+/* friends calling out at stops 4 and 5 */
+.fsay{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) scale(.8);opacity:0;background:var(--paper);color:var(--soil);font-weight:800;font-size:17px;line-height:1.25;padding:7px 13px;border-radius:13px;width:max-content;max-width:200px;text-align:center;box-shadow:0 6px 14px rgba(0,0,0,.22);transition:opacity .25s,transform .25s;z-index:3}
+.fsay::after{content:"";position:absolute;left:50%;margin-left:-7px;top:100%;border:7px solid transparent;border-top-color:var(--paper)}
+.fsay.show{opacity:1;transform:translateX(-50%)}
+.stroller.hold,.stroller.hold .face{animation-play-state:paused}
+/* the end of the route, on the night hills */
+#pinEnd{position:absolute;left:64%;bottom:16px;width:4px;height:4px}
+@media (max-width:760px){#pinEnd{left:40%}}
+#homeDoor{transition:fill .4s}
+#homeDoor.lit{fill:#ffd447}
+#driver{opacity:0;transition:opacity .3s}
+#tractor.driving #driver{opacity:1}
+/* cartoon Kamel who walks to the tractor */
+#kamel{position:absolute;left:0;top:0;z-index:3;pointer-events:none;transform-origin:50% 100%;will-change:transform,opacity}
+#kamel .kbody{transform:scaleX(-1)}
+#kamel svg{display:block;width:100%;height:auto;overflow:visible}
+#kamel .kl,#kamel .ka{transform-box:view-box}
+#kamel .kl{transform-origin:30px 70px}
+#kamel .ka{transform-origin:31px 46px}
+#kamel.walking .kl.a,#kamel.walking .ka.b{animation:kstep .42s ease-in-out infinite alternate}
+#kamel.walking .kl.b,#kamel.walking .ka.a{animation:kstep .42s ease-in-out infinite alternate-reverse}
+#kamel.walking .kbob{animation:kbob .21s ease-in-out infinite alternate}
+#kamel.idle .ka.a{animation:kwave 1.1s ease-in-out infinite}
+@keyframes kstep{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+@keyframes kbob{to{transform:translateY(-2px)}}
+@keyframes kwave{0%,100%{transform:rotate(-150deg)}50%{transform:rotate(-115deg)}}
+#kamel .kbubble{position:absolute;right:-8px;bottom:calc(100% + 10px);width:max-content;max-width:min(260px,70vw);text-align:center;background:var(--paper);color:var(--soil);font-weight:800;font-size:17px;line-height:1.3;padding:7px 14px;border-radius:14px;box-shadow:0 6px 14px rgba(0,0,0,.2);transition:opacity .25s}
+#kamel .kbubble::after{content:"";position:absolute;right:22px;top:100%;border:8px solid transparent;border-top-color:var(--paper)}
+#kamel:not(.idle):not(.talk) .kbubble{opacity:0}
+.puffs circle:nth-child(2){animation-delay:.6s}.puffs circle:nth-child(3){animation-delay:1.2s}
+
+.stop{position:relative;z-index:4;padding:110px 0 70px}
+.stop-head{display:flex;align-items:center;gap:18px;margin-bottom:34px}
+.stop.right .stop-head{flex-direction:row-reverse;text-align:right}
+.pin{flex:none;width:64px;height:64px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--paper);display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);transition:background .4s,transform .4s}
+.pin b{transform:rotate(45deg);font-family:var(--display);font-weight:400;font-size:1.5rem;color:var(--barn)}
+.pin.visited{background:var(--barn);animation:pop .5s ease-out}
+.pin.visited b{color:#fff}
+@keyframes pop{40%{transform:rotate(-45deg) scale(1.3)}}
+.sign{background:var(--wood);color:var(--paper);border-radius:14px;padding:12px 26px 14px;box-shadow:inset 0 -7px 0 var(--wood-dk),0 12px 24px rgba(0,0,0,.26);position:relative}
+.sign::before{content:"";position:absolute;inset:7px;border:2px dashed rgba(255,244,214,.3);border-radius:8px;pointer-events:none}
+.sign h2{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,4vw,3rem);line-height:1.05;letter-spacing:.01em}
+.note{font-family:var(--hand);font-size:1.45rem;color:var(--soil);line-height:1.32;transform:rotate(-1.5deg);display:inline-block}
+
+.paper{background:var(--paper);border-radius:18px;padding:26px 30px;box-shadow:var(--shadow);position:relative}
+.paper p + p{margin-top:10px}
+.paper h3{font-family:var(--display);font-weight:400;font-size:1.45rem;color:var(--barn);margin-bottom:8px;line-height:1.1}
+.lead{font-size:1.2rem;max-width:62ch}
+
+/* photos as pinned prints */
+.ph{background:#fff;padding:9px 9px 34px;border-radius:6px;box-shadow:0 12px 24px rgba(0,0,0,.32);transform:rotate(var(--r,0deg));transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;cursor:zoom-in;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:3px;aspect-ratio:var(--ar,4/3)}
+.ph figcaption{position:absolute;left:12px;right:12px;bottom:6px;font-family:var(--hand);font-size:1.1rem;color:var(--soil);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph::before{content:"";position:absolute;top:-10px;left:50%;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--barn);box-shadow:inset -3px -3px 0 var(--barn-dk),0 3px 4px rgba(0,0,0,.3);z-index:2}
+.ph:hover{transform:rotate(0deg) translateY(-8px) scale(1.03);box-shadow:0 22px 34px rgba(0,0,0,.38);z-index:5}
+
+/* stop 1 */
+.drive{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+.drive .ph{--r:2.5deg;--ar:16/10}
+.tip{margin-top:18px;display:flex;gap:14px;align-items:flex-start}
+.tip svg{flex:none;width:42px;height:42px}
+@media (max-width:860px){.drive{grid-template-columns:1fr}}
+
+/* stop 2 */
+.prints{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-bottom:46px}
+.prints .ph{--ar:3/4}
+.prints .ph:nth-child(1){--r:-3deg}.prints .ph:nth-child(2){--r:2deg;margin-top:26px}.prints .ph:nth-child(3){--r:-1.5deg}.prints .ph:nth-child(4){--r:3deg;margin-top:20px}
+.trailposts{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;position:relative;padding-top:20px}
+.trailposts::before{content:"";position:absolute;left:4%;right:4%;top:58px;height:10px;background:var(--soil-2);border-radius:99px;opacity:.5}
+.mile{text-align:center;position:relative}
+.mile .stake{width:86px;height:76px;margin:0 auto 10px;background:var(--paper);border-radius:12px 12px 4px 4px;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-size:1.25rem;color:var(--barn);box-shadow:var(--shadow);position:relative}
+.mile .stake::after{content:"";position:absolute;bottom:-18px;left:50%;width:10px;margin-left:-5px;height:20px;background:var(--wood-dk)}
+.mile p{font-size:.95rem;line-height:1.35;margin-top:18px;background:rgba(255,244,214,.88);border-radius:12px;padding:8px 10px}
+@media (max-width:860px){.prints{grid-template-columns:1fr 1fr}.trailposts{grid-template-columns:1fr 1fr}.trailposts::before{display:none}}
+
+/* stop 3: the pen */
+.pen{position:relative;height:250px;border-radius:24px;background:#b88a4e;overflow:hidden;box-shadow:inset 0 0 0 10px #a67a40,var(--shadow);margin-bottom:30px}
+.pen::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#a47640 1.6px,transparent 1.8px);background-size:22px 22px;opacity:.7}
+.pen .grasspatch{position:absolute;bottom:0;left:0;right:0;height:46%;background:var(--grass-lt);border-radius:60% 60% 0 0/30% 30% 0 0}
+.fence{position:absolute;left:0;right:0;height:34px;z-index:3;background:
+  linear-gradient(var(--paper),var(--paper)) 0 8px/100% 6px no-repeat,
+  linear-gradient(var(--paper),var(--paper)) 0 22px/100% 6px no-repeat,
+  repeating-linear-gradient(90deg,var(--paper) 0 8px,transparent 8px 70px)}
+.fence.top{top:6px}.fence.bot{bottom:4px}
+.walker{position:absolute;z-index:2;animation:pace var(--d,20s) linear infinite;animation-delay:var(--dl,0s)}
+.walker svg{display:block;width:var(--w,110px);height:auto}
+.walker .face{display:block;animation:face var(--d,20s) step-end infinite;animation-delay:var(--dl,0s)}
+@keyframes pace{0%{left:2%}50%{left:calc(98% - var(--w,110px))}100%{left:2%}}
+@keyframes face{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+.lg{transform-box:fill-box;transform-origin:50% 0;animation:leg .5s ease-in-out infinite alternate}
+.lg.b{animation-delay:-.5s}
+@keyframes leg{from{transform:rotate(14deg)}to{transform:rotate(-14deg)}}
+.hd{transform-box:fill-box;transform-origin:0% 100%;animation:graze 7s ease-in-out infinite}
+@keyframes graze{0%,70%,100%{transform:rotate(0)}78%,92%{transform:rotate(16deg)}}
+.hop{animation:hop .6s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-14px)}}
+.fan{transform-box:fill-box;transform-origin:50% 100%;animation:fan 3s ease-in-out infinite}
+@keyframes fan{50%{transform:scale(1.12)}}
+
+.legend{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 26px}
+.legend button{font:inherit;font-weight:700;background:var(--paper);border:0;border-radius:99px;padding:5px 16px 5px 6px;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:var(--shadow);transition:transform .2s,background .2s}
+.legend button svg{width:38px;height:28px}
+.legend button.all{padding-left:16px}
+.legend button:hover{transform:translateY(-3px)}
+.legend button[aria-pressed="true"]{background:var(--barn);color:#fff}
+.album{columns:4 220px;column-gap:24px}
+.album .ph{break-inside:avoid;margin:0 0 30px}
+.album .ph:nth-child(3n){--r:-2deg}.album .ph:nth-child(3n+1){--r:1.6deg}.album .ph:nth-child(3n+2){--r:-.8deg}
+.album .ph img{aspect-ratio:auto}
+.album .ph.hide{display:none}
+
+/* stop 4: grounds */
+.grounds{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grounds .ph:nth-child(1){grid-row:span 2;--r:-2deg;--ar:3/4.6}
+.grounds .ph:nth-child(2){--r:2deg}.grounds .ph:nth-child(3){--r:-1deg}.grounds .ph:nth-child(4){--r:1.5deg}.grounds .ph:nth-child(5){--r:-2.5deg}
+.grounds .ph:nth-child(6){--r:1deg}.grounds .ph:nth-child(7){--r:-1.5deg}
+.orchard{position:relative;margin:50px 0 0}
+.plots{display:flex;gap:10px;height:180px;margin-top:16px}
+.plot{border-radius:14px;position:relative;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12);overflow:hidden;transform-origin:bottom;transition:transform .3s}
+.plot:hover{transform:scaleY(1.05)}
+.plot.berry{flex:14;background:#4e8a2e radial-gradient(#6a3d8f 3.2px,transparent 3.6px) 0 0/18px 18px}
+.plot.apple{flex:12;background:#5e9d34 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Crect x='18' y='22' width='4' height='12' fill='%236b4220'/%3E%3Ccircle cx='20' cy='17' r='11' fill='%233f7d25'/%3E%3Ccircle cx='15' cy='14' r='2.4' fill='%23c8352b'/%3E%3Ccircle cx='24' cy='20' r='2.4' fill='%23c8352b'/%3E%3C/svg%3E") 0 0/40px 40px}
+.plot.pump{flex:7;background:#7a5634 radial-gradient(var(--pumpkin) 5px,transparent 5.6px) 6px 6px/24px 24px}
+.plot.green{flex:4.5;background:repeating-linear-gradient(90deg,#d6f1f7 0 14px,#b4e1ec 14px 16px)}
+.plot.corn{flex:3;background:repeating-linear-gradient(90deg,#e3c43c 0 6px,#8ab83c 6px 12px)}
+.plot span{position:absolute;left:8px;bottom:8px;background:var(--paper);border-radius:99px;padding:1px 10px;font-weight:800;font-size:.85rem;white-space:nowrap}
+.facts3{display:grid;grid-template-columns:1.2fr 1fr;gap:26px;margin-top:30px}
+.season-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:10px}
+.season-row div{flex:1 1 150px;border-radius:14px;padding:12px 14px;color:#fff;font-weight:600;line-height:1.35}
+.season-row b{display:block;font-family:var(--display);font-weight:400;font-size:1.15rem}
+.s1{background:#3f7530}.s2{background:#8a5806}.s3{background:var(--barn)}
+.leaf{position:absolute;top:-20px;width:16px;height:10px;border-radius:0 100% 0 100%;background:var(--pumpkin);animation:fall linear infinite;z-index:3;pointer-events:none}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(60px,520px) rotate(540deg);opacity:0}}
+@media (max-width:860px){.grounds{grid-template-columns:1fr 1fr}.grounds .ph:nth-child(1){grid-row:auto}.facts3{grid-template-columns:1fr}.plots{height:140px}.plot span{font-size:.78rem}}
+
+/* stop 5: cidery */
+.cider{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.bottles{display:flex;gap:26px;justify-content:center;margin:22px 0 6px}
+.bottle{width:110px;text-align:center;font-weight:700;line-height:1.2}
+.bottle svg{width:110px;height:auto;transition:transform .4s}
+.bottle:hover svg{transform:rotate(-8deg) translateY(-6px)}
+.cider .prints2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.cider .prints2 .ph{--ar:3/4}
+.cider .prints2 .ph:nth-child(1){--r:-2.5deg}.cider .prints2 .ph:nth-child(2){--r:2deg;margin-top:30px}
+@media (max-width:860px){.cider{grid-template-columns:1fr}}
+
+/* stop 6: signposts */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:start}
+.signpost .sign{padding:20px 22px 22px}
+.signpost .sign .q{font-family:var(--display);font-weight:400;font-size:1.3rem;line-height:1.3;color:#ffe27a}
+.signpost .sign p{margin-top:10px;color:var(--paper);font-weight:500}
+.signpost .sign .who{display:block;margin-top:12px;font-family:var(--hand);font-size:1.2rem;color:#ffe9b0}
+.signpost .sign a{color:#ffe9b0}
+.signpost .legs{display:flex;justify-content:space-around;padding:0 30%}
+.signpost .legs i{width:12px;height:40px;background:var(--wood-dk);display:block}
+.signpost:nth-child(1){transform:rotate(-1.5deg)}.signpost:nth-child(2){transform:rotate(1deg);margin-top:24px}.signpost:nth-child(3){transform:rotate(-.8deg)}
+.partners{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.partners strong{margin-right:6px}
+.partners a{background:var(--paper);padding:6px 16px;border-radius:99px;text-decoration:none;font-weight:700;box-shadow:var(--shadow);transition:background .2s}
+.partners a:hover{background:var(--sun)}
+@media (max-width:860px){.posts{grid-template-columns:1fr}.signpost:nth-child(2){margin-top:0}}
+
+/* stop 7: people */
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.person{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.person .disc{margin-bottom:34px;width:min(230px,100%);aspect-ratio:1;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--paper);box-shadow:0 16px 30px rgba(0,0,0,.35);overflow:hidden;display:flex;align-items:center;justify-content:center;border:10px solid var(--paper);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.person .disc > *{transform:rotate(45deg) scale(1.42)}
+.person .disc img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.person .disc > img{transform:rotate(45deg) scale(1.12) translateY(4%)}
+.person .disc .ini{font-family:var(--display);font-size:5rem;color:var(--barn);transform:rotate(45deg)}
+.person:hover .disc{transform:rotate(-45deg) translate(6px,-6px)}
+.person .name{background:var(--barn);color:#fff;font-family:var(--display);font-size:1.6rem;padding:4px 24px 6px;border-radius:10px}
+.person .from{font-weight:700}
+.person .read{font-family:var(--hand);font-size:1.3rem;text-decoration:underline;text-decoration-color:var(--barn);text-decoration-thickness:3px}
+@media (max-width:760px){.people{grid-template-columns:1fr}}
+
+/* stop 8: drive-in */
+.dusk{position:relative;background:linear-gradient(180deg,transparent 0,#f6b26b 22%,#e5735a 52%,#6b3f78 100%);margin-top:40px;padding-bottom:0}
+.dusk .stop{padding-bottom:30px}
+.screens{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.screen{display:flex;flex-direction:column;align-items:center}
+.screen .frame{width:100%;aspect-ratio:16/9;background:#1d1424;border:12px solid var(--paper);border-radius:10px;overflow:hidden;box-shadow:0 0 0 4px var(--wood-dk),0 18px 40px rgba(0,0,0,.45)}
+.screen .frame iframe{width:100%;height:100%;border:0}
+.screen .legs2{display:flex;justify-content:space-between;width:70%}
+.screen .legs2 i{width:14px;height:60px;background:var(--wood-dk);display:block}
+.screen h3{font-family:var(--display);font-weight:400;color:var(--paper);background:var(--soil);padding:2px 18px 4px;border-radius:10px;font-size:1.5rem;margin-top:-4px}
+.yt{position:relative;display:block;width:100%;height:100%}
+.yt img{width:100%;height:100%;object-fit:cover}
+.yt .play{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:var(--barn);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(0,0,0,.4);transition:transform .25s}
+.yt:hover .play{transform:scale(1.12)}
+.yt .play svg{width:30px;height:30px;margin-left:5px}
+.soon{height:100%;display:flex;align-items:center;justify-content:center;color:var(--paper)}
+.night-hills{display:block;width:100%;height:140px}
+/* stop 5 meadow: ducks bobbing for apples, a goat apple thief, a turkey guarding the apple crate */
+.fun5{position:relative;height:190px;margin:30px 0 0;overflow:hidden}
+.fun5 .lane{position:absolute;left:0;right:0;bottom:6px;height:28px;border-radius:50%;background:rgba(59,42,26,.18)}
+.fun5 svg{display:block;width:100%;height:auto;overflow:visible}
+.fun5 .bob5{position:absolute;left:4%;bottom:14px;width:300px;height:150px;z-index:2}
+.fun5 .tag{position:absolute;left:50%;top:0;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;font-family:var(--hand);font-size:1.25rem;color:var(--paper);background:var(--soil);padding:1px 12px 3px;border-radius:10px}
+.fun5 .tub{position:absolute;left:70px;bottom:0;width:160px;z-index:2}
+.fun5 .tubsvg{position:relative;z-index:2}
+.fun5 .fl{position:absolute;top:-10px;width:20px;z-index:1;animation:float5 1.6s ease-in-out infinite alternate}
+.fun5 .fl{left:40px}.fun5 .fl.f2{left:72px;animation-delay:-.6s}.fun5 .fl.f3{left:104px;animation-delay:-1.1s}
+@keyframes float5{from{transform:translateY(0) rotate(-12deg)}to{transform:translateY(-4px) rotate(12deg)}}
+.fun5 .dk{position:absolute;bottom:0;width:68px;z-index:3}
+.fun5 .dk.l{left:14px}.fun5 .dk.r{right:14px}
+.fun5 .dk .face,.fun5 .tk .face{display:block}
+.fun5 .dk.r .face{transform:scaleX(-1)}
+.fun5 .dk .lg{animation:none}
+.fun5 .dk .hd{animation:dunk 2.4s ease-in-out infinite;transform-origin:0% 100%}
+.fun5 .dk.r .hd{animation-delay:-1.2s}
+@keyframes dunk{0%,30%,100%{transform:rotate(0)}45%,65%{transform:rotate(58deg) translate(4px,6px)}75%{transform:rotate(-8deg)}}
+.fun5 .thief{bottom:14px;z-index:3}
+.fun5 .thief .face{position:relative;width:100px}
+.fun5 .thief .face>svg:first-child{width:100px}
+.fun5 .thief .ap{position:absolute;width:20px;right:-6px;top:22px}
+.fun5 .thief .hd{animation:none}
+.fun5 .thief .lg{animation-duration:.22s}
+.fun5 .thief svg:first-child{animation:bob .3s ease-in-out infinite alternate}
+.fun5 .crate5{position:absolute;right:4%;bottom:14px;width:240px;height:150px;z-index:2}
+.fun5 .crate{position:absolute;right:0;bottom:0;width:120px;z-index:2}
+.fun5 .pop{position:absolute;right:70px;bottom:50px;width:20px;z-index:1;animation:pop5 2.2s ease-in-out infinite}
+.fun5 .pop.p2{right:30px;animation-delay:-1.1s}
+@keyframes pop5{0%,60%,100%{transform:translateY(0) rotate(0)}75%{transform:translateY(-46px) rotate(180deg)}90%{transform:translateY(0) rotate(360deg)}}
+.fun5 .tk{position:absolute;left:0;bottom:0;width:92px;z-index:3}
+.fun5 .tk .lg{animation:none}
+.fun5 .tk .walkbob{display:block}
+.fun5 .gob{position:absolute;left:0;top:0;font-family:var(--hand);font-size:1.25rem;color:var(--paper);background:var(--barn-dk);padding:1px 10px 3px;border-radius:10px;white-space:nowrap;transform-origin:20% 100%;animation:yell .4s ease-in-out infinite alternate}
+@media (max-width:760px){.fun5{height:300px}.fun5 .bob5{left:0;bottom:120px;transform:scale(.85);transform-origin:0 100%}.fun5 .crate5{right:0;transform:scale(.85);transform-origin:100% 100%}}
+/* stop 6 meadow: sheep hop the fence (count them!), a mini horse parade, a dancing llama */
+.fun6{position:relative;height:200px;margin:30px 0 0;overflow:hidden}
+.fun6 .lane{position:absolute;left:0;right:0;bottom:6px;height:28px;border-radius:50%;background:rgba(59,42,26,.18)}
+.fun6 svg{display:block;width:100%;height:auto;overflow:visible}
+.fun6 .fence6{position:absolute;left:calc(30% - 50px);bottom:16px;width:100px;z-index:2}
+.fun6 .count{position:absolute;left:calc(30% - 100px);top:0;width:200px;white-space:nowrap;text-align:center;font-family:var(--hand);font-size:1.3rem;color:var(--soil)}
+.fun6 .count .n{display:inline-block;min-width:1.6em;background:var(--paper);border-radius:99px;padding:0 6px;box-shadow:0 2px 0 rgba(59,42,26,.25);font-family:var(--display);font-weight:400;color:var(--barn);animation:tpop .3s}
+.fun6 .jumper{position:absolute;bottom:14px;left:-12%;width:84px;z-index:3;animation:leap 7.2s linear infinite}
+.fun6 .jumper .lg{animation-duration:.2s}
+.fun6 .jumper .hd{animation:none}
+@keyframes leap{0%{left:-14%;bottom:14px;transform:rotate(0)}22%{left:calc(30% - 170px);bottom:14px;transform:rotate(0)}27%{left:calc(30% - 110px);bottom:82px;transform:rotate(-14deg)}31%{left:calc(30% - 50px);bottom:98px;transform:rotate(0)}35%{left:calc(30% + 10px);bottom:80px;transform:rotate(10deg)}39%{left:calc(30% + 62px);bottom:14px;transform:rotate(12deg)}42%{transform:rotate(0)}62%{left:62%;bottom:14px;opacity:1}68%,100%{left:68%;bottom:14px;opacity:0}}
+.fun6 .parade{bottom:14px;z-index:1}
+.fun6 .parade .face{display:flex;align-items:flex-end;gap:6px}
+.fun6 .parade .face>span{display:block}
+.fun6 .parade .mini{width:96px}.fun6 .parade .bun{width:42px}.fun6 .parade .bun.b2 .hop{animation-delay:-.3s}
+.fun6 .parade .mini svg{animation:bob .35s ease-in-out infinite alternate}
+.fun6 .llama6{position:absolute;right:4%;bottom:14px;width:90px;z-index:2}
+.fun6 .spin6{display:block;transform-origin:50% 100%;animation:llamaDance 1.6s ease-in-out infinite}
+.fun6 .spin6 .lg{animation-duration:.4s}
+@keyframes llamaDance{0%,100%{transform:rotate(-6deg)}25%{transform:translateY(-10px) rotate(0)}50%{transform:rotate(6deg)}75%{transform:translateY(-10px) scaleX(-1)}}
+.fun6 .note{position:absolute;top:0;left:70%;font-size:1.5rem;color:var(--soil);opacity:0;animation:note 2.4s ease-out infinite}
+.fun6 .note.n2{left:20%;animation-delay:1.2s}
+@keyframes note{0%{opacity:0;transform:translate(0,30px)}20%{opacity:1}100%{opacity:0;transform:translate(16px,-30px) rotate(20deg)}}
+@media (max-width:760px){.fun6{height:190px}.fun6 .llama6{width:70px;right:0}}
+/* stop 8 meadow: goats and chickens chasing each other, ducks, a shy rabbit */
+.fun8{position:relative;height:190px;margin:34px 0 0;overflow:hidden}
+.fun8 .lane{position:absolute;left:0;right:0;bottom:6px;height:30px;border-radius:50%;background:rgba(59,42,26,.25)}
+.fun8 svg{display:block;width:100%;height:auto;overflow:visible}
+.fun8 .ducks{bottom:96px;z-index:1}
+.fun8 .ducks .face{display:flex;align-items:flex-end;gap:4px}
+.fun8 .ducks .face span{display:block}
+.fun8 .ducks .mama{width:56px}.fun8 .ducks .baby{width:28px}
+.fun8 .ducks .baby:nth-child(2) svg{animation-delay:-.2s}
+.fun8 .ducks svg{animation:waddle .5s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes waddle{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.fun8 .hay{position:absolute;right:7%;bottom:30px;width:110px;z-index:2}
+.fun8 .hay .bale{position:relative;z-index:2}
+.fun8 .hay .peek{position:absolute;left:30px;bottom:30px;width:62px;z-index:1;animation:peek 6s ease-in-out infinite}
+.fun8 .hay .peek .hop{animation:none}
+@keyframes peek{0%,18%,82%,100%{transform:translateY(40px)}28%,40%{transform:translateY(0)}46%{transform:translateY(-10px)}52%,70%{transform:translateY(0)}}
+.fun8 .chase{position:absolute;bottom:14px;left:-300px;display:flex;align-items:flex-end;gap:10px;z-index:3;animation:chaseR 18s linear infinite}
+.fun8 .chase.back{animation-name:chaseL}
+.fun8 .runner{display:block}
+.fun8 .gt{width:96px}.fun8 .ck{width:50px}
+.fun8 .ck:nth-of-type(3){width:44px;margin-bottom:6px}
+.fun8 .chase .lg{animation-duration:.14s}
+.fun8 .chase .hd{animation:none}
+.fun8 .ck svg{animation:bob .22s ease-in-out infinite alternate}
+.fun8 .gt svg{animation:bob .3s ease-in-out infinite alternate}
+.fun8 .chase.back .runner svg{transform:scaleX(-1)}
+.fun8 .chase.back .runner svg{animation-name:bobL}
+@keyframes bob{to{transform:translateY(-6px)}}
+@keyframes bobL{from{transform:scaleX(-1)}to{transform:scaleX(-1) translateY(-6px)}}
+.fun8 .wg{transform-box:fill-box;transform-origin:20% 30%;animation:wflap .12s linear infinite alternate}
+@keyframes wflap{to{transform:rotate(-38deg)}}
+.fun8 .yell{position:absolute;bottom:100%;right:-6px;margin-bottom:6px;font-family:var(--hand);font-size:1.25rem;color:var(--paper);background:var(--soil);padding:1px 10px 2px;border-radius:10px;white-space:nowrap;transform-origin:50% 100%;animation:yell .5s ease-in-out infinite alternate}
+.fun8 .chase.back .yell{right:auto;left:-6px}
+@keyframes yell{from{transform:rotate(-5deg) scale(.95)}to{transform:rotate(5deg) scale(1.05)}}
+.fun8 .dust{display:flex;gap:2px;align-self:flex-end;margin-bottom:2px}
+.fun8 .dust i{display:block;width:16px;height:16px;border-radius:50%;background:rgba(255,244,214,.55);animation:puff .5s ease-out infinite}
+.fun8 .dust i:nth-child(2){animation-delay:.16s}.fun8 .dust i:nth-child(3){animation-delay:.32s}
+@keyframes puff{from{transform:scale(.4);opacity:.9}to{transform:scale(1.3) translateY(-8px);opacity:0}}
+/* goat chases chickens to the right, then the chickens chase the goat back */
+@keyframes chaseR{0%{left:-320px}44%{left:calc(100% + 20px)}100%{left:calc(100% + 20px)}}
+@keyframes chaseL{0%,50%{left:calc(100% + 20px)}94%{left:-320px}100%{left:-320px}}
+@media (max-width:760px){.fun8{height:170px}.fun8 .hay{right:0;transform:scale(.8);transform-origin:100% 100%}.fun8 .ducks{bottom:92px}}
+@media (max-width:860px){.screens{grid-template-columns:1fr}}
+
+/* footer: the gate */
+footer{background:#3d2a5c;color:var(--paper);padding:10px 0 96px;margin-top:-1px;position:relative;z-index:2}
+.gate{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:34px;align-items:start}
+footer h2{font-family:var(--display);font-weight:400;font-size:2rem;color:var(--sun);line-height:1.1}
+footer h3{font-family:var(--display);font-weight:400;font-size:1.2rem;color:var(--sun);margin-bottom:4px}
+footer a{color:#fff}
+.btn{display:inline-block;margin-top:14px;background:var(--barn);color:#fff;text-decoration:none;font-weight:800;padding:10px 22px;border-radius:99px;box-shadow:0 8px 18px rgba(0,0,0,.3);transition:transform .2s}
+.btn:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.small{margin-top:40px;font-size:.92rem;color:#d9cfe8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:2px dashed rgba(255,244,214,.25);padding-top:18px}
+.stars{position:absolute;inset:0;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.2}}
+@media (max-width:860px){.gate{grid-template-columns:1fr}}
+
+/* dialog */
+dialog{border:0;padding:0;background:transparent;max-width:min(940px,94vw);width:100%;margin:auto}
+dialog::backdrop{background:rgba(30,45,15,.72);backdrop-filter:blur(3px)}
+.dcard{background:var(--paper);border-radius:24px;overflow:hidden;display:grid;grid-template-columns:340px 1fr;max-height:88vh;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.dphoto{background:var(--grass);min-height:420px;position:sticky;top:0;align-self:start;height:min(560px,86vh);display:flex;align-items:center;justify-content:center}
+.dphoto img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.dphoto .ini{font-family:var(--display);font-size:7rem;color:var(--paper)}
+.dbody{padding:16px 36px 36px;overflow:auto;position:relative}
+.goat-track{position:relative;height:66px;margin:0 50px 4px 0}
+.goat-track .walker{bottom:0;--w:76px}
+.goat-track.has-dancer{height:104px}
+.goat-track .dancer{position:absolute;left:0;bottom:0;width:56px;z-index:2}
+.goat-track .dancer svg{display:block;width:100%;height:auto;overflow:visible;transform-origin:50% 100%;animation:dance .45s ease-in-out infinite alternate}
+.goat-track .dancer .ka{transform-box:view-box;transform-origin:31px 46px;animation:kwave .45s ease-in-out infinite}
+.goat-track .dancer .ka.b{animation-delay:-.22s}
+.dbody h2{font-family:var(--display);font-weight:400;font-size:2.2rem;color:var(--barn);line-height:1.1;margin-bottom:12px}
+.dbody p{margin-bottom:12px}
+.dream{margin-top:10px;background:#fff;padding:8px 8px 34px;border-radius:6px;box-shadow:0 10px 20px rgba(0,0,0,.2);transform:rotate(-1deg);position:relative}
+.dream figcaption{position:absolute;left:12px;bottom:6px;font-family:var(--hand);font-size:1.2rem}
+.placeholder{border:3px dashed #e2cf9e;border-radius:14px;padding:26px;text-align:center;font-family:var(--hand);font-size:1.3rem;color:var(--soil-2)}
+.x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:var(--barn);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:3}
+.x svg{width:18px;height:18px}
+@media (max-width:760px){.dcard{grid-template-columns:1fr}.dphoto{min-height:240px;max-height:300px}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:200;background:rgba(25,35,12,.93);display:none;align-items:center;justify-content:center}
+.lb.open{display:flex}
+.lb figure{background:#fff;padding:12px 12px 46px;border-radius:8px;position:relative;max-width:88vw;animation:lbin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes lbin{from{transform:scale(.85) rotate(-4deg);opacity:0}}
+.lb img{max-width:84vw;max-height:76vh}
+.lb figcaption{position:absolute;left:16px;bottom:10px;font-family:var(--hand);font-size:1.4rem}
+.lb button{position:absolute;width:54px;height:54px;border-radius:50%;border:0;background:var(--paper);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lb button svg{width:22px;height:22px}
+.lb .prev{left:3vw}.lb .next{right:3vw}.lb .close{top:20px;right:20px}
+
+/* reveal */
+.rise{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rise.in{opacity:1;transform:none}
+.measuring .rise{transform:none!important;transition:none!important}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .stop{padding:80px 0 50px}
+  .pin{width:50px;height:50px}
+  #tractor{width:104px}
+  .ribbon{padding:12px 24px 16px}
+  .ribbon::before,.ribbon::after{display:none}
+  .official{padding:6px 12px;font-size:.85rem}
+  .brand{font-size:.9rem;padding-right:12px}
+  .board{font-size:1.2rem;white-space:nowrap;padding:8px 20px 10px}
+}
+/* bonus game: apple catch */
+.game{padding:40px 0 56px;text-align:center}
+.game h2{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--sun);line-height:1.1}
+.game > p{max-width:52ch;margin:8px auto 18px;line-height:1.5}
+.field{position:relative;width:min(860px,100%);margin:0 auto;border:10px solid var(--wood);border-radius:18px;box-shadow:0 0 0 4px var(--wood-dk),0 18px 40px rgba(0,0,0,.45);overflow:hidden;background:#8fd3f4;touch-action:none}
+.field canvas{display:block;width:100%;height:auto;cursor:none}
+.hud{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:0 auto 14px}
+.hud span{background:var(--paper);color:var(--soil);font-weight:800;border-radius:99px;padding:4px 16px;font-size:1.05rem;min-width:110px}
+.hud b{font-family:var(--display);font-weight:400;color:var(--barn);font-size:1.25rem}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:rgba(43,29,67,.72);color:var(--paper);padding:20px}
+.overlay[hidden]{display:none}
+.overlay h3{font-family:var(--display);font-weight:400;font-size:clamp(1.6rem,4vw,2.4rem);color:var(--sun);line-height:1.1}
+.overlay p{max-width:40ch;line-height:1.45}
+.overlay button{font:inherit;font-weight:800;font-size:1.1rem;margin-top:8px;background:var(--barn);color:#fff;border:0;border-radius:99px;padding:10px 26px;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.3);transition:transform .2s}
+.overlay button:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.overlay button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rise{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top" aria-label="Back to the top of the map">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="16" r="12" fill="#c8352b"/><path d="M15 5c1-3 4-4 6-3-2 1-3 3-4 5" fill="#5e9d34"/><circle cx="11" cy="13" r="3" fill="#fff" opacity=".5"/></svg>
+    Taves Trip Map
+  </a>
+  <a class="official" href="https://www.tavesfamilyfarms.com/" target="_blank" rel="noopener">Official farm website</a>
+</header>
+
+<nav class="rail" aria-label="Stops on the map">
+  <a href="#stop1"><span>1</span><em class="tip">The drive in</em></a>
+  <a href="#stop2"><span>2</span><em class="tip">Group photos</em></a>
+  <a href="#stop3"><span>3</span><em class="tip">The animals</em></a>
+  <a href="#stop4"><span>4</span><em class="tip">The grounds</em></a>
+  <a href="#stop5"><span>5</span><em class="tip">The cidery</em></a>
+  <a href="#stop6"><span>6</span><em class="tip">What we took home</em></a>
+  <a href="#stop7"><span>7</span><em class="tip">Our stories</em></a>
+  <a href="#stop8"><span>8</span><em class="tip">Videos</em></a>
+</nav>
+
+<main class="map" id="map">
+<svg id="route" aria-hidden="true"><path class="trail" id="trailBase"/><path class="dots" id="dots"/><path class="trail2" id="trail"/></svg>
+
+<div id="tractor" aria-hidden="true"><span class="tbubble"></span>
+  <div class="flip">
+  <svg viewBox="0 0 130 100">
+    <g class="puffs" fill="#e8e2d6"><circle cx="40" cy="12" r="6"/><circle cx="40" cy="12" r="7"/><circle cx="40" cy="12" r="5"/></g>
+    <rect x="36" y="14" width="6" height="26" rx="2" fill="#4a4a4a"/>
+    <path d="M22 48 h60 l10 -14 h20 l6 16 v22 H22z" fill="#c8352b"/>
+    <path d="M86 34 l6 -18 h20 l6 18" fill="none" stroke="#962219" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="92" y="20" width="22" height="16" rx="2" fill="#bfe6f5" opacity=".9"/>
+    <g id="driver"><clipPath id="cabWin"><rect x="92" y="20" width="22" height="16" rx="2"/></clipPath><g clip-path="url(#cabWin)">
+      <path d="M95 36 q9 -7 18 0z" fill="#c8352b"/><path d="M97 35 l3 -3 3 3 3 -3 3 3" stroke="#fff" stroke-width="1.2" fill="none"/>
+      <ellipse cx="104" cy="28" rx="7" ry="7.5" fill="#d9a074"/>
+      <path d="M96 27.5 q-1 -11 8.5 -11 q8.5 0 7.5 9 q-2 -3.5 -6 -3 q-4 -2.5 -8 .5z" fill="#1b1410"/>
+      <rect x="96.5" y="26" width="6" height="3.6" rx="1.6" fill="#15181d"/><path d="M102 27.5 h7" stroke="#15181d" stroke-width="1"/>
+      <path d="M97.5 29 q1 5.8 6.5 6.3 q5.5 -.5 6 -6.3 q-2 2.2 -6 2.2 q-4 0 -6.5 -2.2z" fill="#2a1d16" opacity=".45"/><path d="M98 32 q2 1.6 4 0" stroke="#7a3b25" stroke-width="1" fill="none"/></g></g>
+    <rect x="22" y="44" width="58" height="8" fill="#962219"/>
+    <circle cx="26" cy="54" r="4" fill="#ffd447"/>
+    <g class="wheel" id="wheelBig"><circle cx="96" cy="74" r="22" fill="#2a2a2a"/><circle cx="96" cy="74" r="11" fill="#ffd447"/><path d="M96 52v44M74 74h44M80 58l32 32M112 58l-32 32" stroke="#444" stroke-width="3"/><circle cx="96" cy="74" r="4" fill="#962219"/></g>
+    <g class="wheel" id="wheelSmall"><circle cx="34" cy="80" r="14" fill="#2a2a2a"/><circle cx="34" cy="80" r="6" fill="#ffd447"/><path d="M34 66v28M20 80h28" stroke="#444" stroke-width="2.5"/></g>
+  </svg>
+  </div>
+</div>
+<div id="kamel" class="idle" aria-hidden="true">
+  <span class="kbubble">Hi, I'm Kamel! Scroll down and I'll drive.</span>
+  <div class="kbody"><svg viewBox="0 0 60 110">
+    <defs><pattern id="kfy" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#c8352b"/><path d="M0 2.5h5M2.5 0v5" stroke="#fff" stroke-width=".9"/></pattern></defs>
+    <g class="kbob">
+    <g class="kl b"><rect x="25" y="66" width="9" height="34" rx="4.5" fill="#26324c"/><ellipse cx="32" cy="101" rx="7.5" ry="4" fill="#1d1d1d"/></g>
+    <g class="ka b"><rect x="26" y="44" width="7.5" height="27" rx="3.75" fill="#1f2333"/><circle cx="29.75" cy="72" r="4" fill="#d9a074"/></g>
+    <g class="kl a"><rect x="27" y="66" width="9" height="34" rx="4.5" fill="#2f3d5c"/><ellipse cx="34" cy="101" rx="7.5" ry="4" fill="#262626"/></g>
+    <rect x="18" y="40" width="26" height="32" rx="10" fill="#262b3d"/>
+    <rect x="27" y="33" width="8" height="9" fill="#c98e63"/>
+    <path d="M16 45 q15 -11 30 0 l-3 9 q-12 6 -24 0z" fill="url(#kfy)"/>
+    <path d="M36 50 h7 l-2 17 -6 -3z" fill="url(#kfy)"/>
+    <g class="ka a"><rect x="28" y="44" width="7.5" height="27" rx="3.75" fill="#2a3047"/><circle cx="31.75" cy="72" r="4" fill="#d9a074"/></g>
+    <ellipse cx="31" cy="23" rx="12.5" ry="13.5" fill="#d9a074"/>
+    <circle cx="20" cy="25" r="3" fill="#c98e63"/>
+    <path d="M17 25 q-4 -21 14 -21 q17 0 16 15 q-3 -5 -9 -5 q-5 -3 -11 -.5 q-5 1.5 -6 7 q-2 1 -4 4.5z" fill="#1b1410"/><path d="M22 9 q4 -4 9 -3 M30 6.5 q5 -2 9 1" stroke="#3a2a20" stroke-width="1.2" fill="none"/>
+    <rect x="28" y="19" width="10" height="6.5" rx="2.6" fill="#15181d"/><rect x="39" y="19" width="5.5" height="6.5" rx="2.4" fill="#15181d"/>
+    <path d="M37.5 21h2M21 22.5l7 -1" stroke="#15181d" stroke-width="1.3"/>
+    <path d="M30 20.5h4" stroke="#fff" stroke-width="1" opacity=".5"/>
+    <path d="M20.5 25.5 q0 11.5 11 13 q10.5 -.5 12.3 -9.5 q-2 3 -6 3.6 q-3 -2.4 -7 -.4 q-5.5 0 -7.3 -6.7z" fill="#2a1d16" opacity=".45"/><path d="M31.5 29.8 q4.5 -1.8 9 0" stroke="#2a1d16" stroke-width="1.7" opacity=".5" fill="none" stroke-linecap="round"/>
+    <path d="M33 31 q4 3 8 0" stroke="#7a3b25" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </g>
+  </svg></div>
+</div>
+
+<!-- ======== HERO: the drawn landscape ======== -->
+<section class="hero" id="top" aria-label="Our trip to Taves Family Farms">
+  <svg class="land" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <circle cx="1170" cy="150" r="62" fill="#ffd447"/>
+    <circle cx="1170" cy="150" r="86" fill="#ffd447" opacity=".25"/>
+    <g fill="#fff">
+      <g class="cloud" style="animation-duration:70s;animation-delay:-20s"><ellipse cx="120" cy="130" rx="70" ry="26"/><ellipse cx="160" cy="112" rx="44" ry="30"/><ellipse cx="90" cy="116" rx="34" ry="22"/></g>
+      <g class="cloud" style="animation-duration:95s;animation-delay:-60s;opacity:.85"><ellipse cx="0" cy="230" rx="90" ry="24"/><ellipse cx="40" cy="212" rx="50" ry="28"/></g>
+      <g class="cloud" style="animation-duration:80s;animation-delay:-5s;opacity:.9"><ellipse cx="300" cy="80" rx="60" ry="20"/><ellipse cx="330" cy="66" rx="36" ry="24"/></g>
+    </g>
+    <g class="bird" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round">
+      <path class="wing" d="M200 300 q10 -10 20 0 q10 -10 20 0"/>
+      <path class="wing" d="M250 330 q8 -8 16 0 q8 -8 16 0" style="animation-delay:.15s"/>
+      <path class="wing" d="M230 270 q7 -7 14 0 q7 -7 14 0" style="animation-delay:.3s"/>
+    </g>
+    <g class="layer" data-speed="0.15">
+      <path d="M0 520 L160 330 L260 420 L420 250 L560 400 L700 290 L860 430 L1020 300 L1180 420 L1320 320 L1440 400 V900 H0Z" fill="#a9c3d6"/>
+      <path d="M420 250 L390 290 L410 285 L425 300 L445 282 L462 292Z M1020 300 L995 334 L1015 328 L1030 342 L1048 326Z M160 330 L138 360 L158 355 L172 368 L186 352Z" fill="#fff"/>
+      <rect x="0" y="420" width="1440" height="80" fill="#fff" opacity=".35"/>
+    </g>
+    <g class="layer" data-speed="0.3">
+      <path d="M0 560 Q240 470 480 540 T960 520 T1440 510 V900 H0Z" fill="#93d061"/>
+      <g fill="#3f7d25">
+        <circle cx="140" cy="520" r="26"/><circle cx="190" cy="512" r="30"/><circle cx="1320" cy="500" r="28"/><circle cx="1370" cy="506" r="22"/>
+      </g>
+    </g>
+    <g class="layer" data-speed="0.45">
+      <path d="M0 640 Q360 560 720 620 T1440 600 V900 H0Z" fill="#7cc04b"/>
+      <!-- orchard rows -->
+      <g>
+        <g fill="#6b4220"><rect x="300" y="574" width="6" height="22"/><rect x="350" y="570" width="6" height="22"/><rect x="400" y="568" width="6" height="22"/><rect x="450" y="568" width="6" height="22"/><rect x="500" y="570" width="6" height="22"/></g>
+        <g fill="#3f7d25"><circle cx="303" cy="566" r="19"/><circle cx="353" cy="562" r="19"/><circle cx="403" cy="560" r="19"/><circle cx="453" cy="560" r="19"/><circle cx="503" cy="562" r="19"/></g>
+        <g fill="#c8352b"><circle cx="296" cy="560" r="3.5"/><circle cx="309" cy="570" r="3.5"/><circle cx="348" cy="556" r="3.5"/><circle cx="360" cy="566" r="3.5"/><circle cx="398" cy="566" r="3.5"/><circle cx="408" cy="553" r="3.5"/><circle cx="447" cy="556" r="3.5"/><circle cx="458" cy="566" r="3.5"/><circle cx="498" cy="568" r="3.5"/><circle cx="510" cy="557" r="3.5"/></g>
+      </g>
+      <!-- barn + silo -->
+      <g>
+        <rect x="1000" y="470" width="44" height="140" rx="20" fill="#d9d2c4"/>
+        <path d="M1000 490 a22 22 0 0 1 44 0" fill="#9a9a9a"/>
+        <path d="M860 520 L940 450 L1020 520 V620 H860Z" fill="#c8352b"/>
+        <path d="M850 524 L940 444 L1030 524" fill="none" stroke="#fff4d6" stroke-width="10" stroke-linejoin="round"/>
+        <rect x="910" y="560" width="60" height="60" fill="#962219"/>
+        <path d="M910 560 L970 620 M970 560 L910 620" stroke="#fff4d6" stroke-width="6"/>
+        <rect x="910" y="560" width="60" height="60" fill="none" stroke="#fff4d6" stroke-width="6"/>
+        <rect x="926" y="488" width="28" height="24" fill="#fff4d6"/>
+        <g class="smoke" fill="#fff"><circle cx="998" cy="455" r="8"/><circle cx="998" cy="455" r="9"/><circle cx="998" cy="455" r="7"/></g>
+      </g>
+      <g id="heroFarm"></g>
+      <!-- windmill -->
+      <g>
+        <path d="M1240 440 L1228 600 H1268 L1256 440Z" fill="#fff4d6"/>
+        <path d="M1234 520 h28 M1231 560 h34" stroke="#c9b48a" stroke-width="3"/>
+        <g class="blades" fill="#fff" stroke="#c9b48a" stroke-width="2">
+          <path d="M1248 438 L1240 360 L1256 360Z"/><path d="M1248 438 L1326 430 L1326 446Z"/><path d="M1248 438 L1256 516 L1240 516Z"/><path d="M1248 438 L1170 446 L1170 430Z"/>
+        </g>
+        <circle cx="1248" cy="438" r="6" fill="#c8352b"/>
+      </g>
+    </g>
+    <g class="layer" data-speed="0.6">
+      <path d="M0 760 Q400 680 800 740 T1440 720 V900 H0Z" fill="#6aae3e"/>
+      <!-- road -->
+      <path d="M-20 900 C 200 800, 420 790, 640 760 S 980 700, 1140 720" fill="none" stroke="#c9a46a" stroke-width="58" stroke-linecap="round"/>
+      <path d="M-20 900 C 200 800, 420 790, 640 760 S 980 700, 1140 720" fill="none" stroke="#fff4d6" stroke-width="4" stroke-dasharray="26 22"/>
+      <!-- fence -->
+      <g stroke="#fff4d6" stroke-width="6" stroke-linecap="round"><path d="M60 700 H560"/><path d="M60 720 H560"/><path d="M80 690 v44 M150 690 v44 M220 690 v44 M290 690 v44 M360 690 v44 M430 690 v44 M500 690 v44"/></g>
+      <!-- pumpkins -->
+      <g><ellipse cx="1240" cy="770" rx="26" ry="20" fill="#f08a24"/><path d="M1240 752 v-10" stroke="#5e9d34" stroke-width="5"/><ellipse cx="1300" cy="790" rx="20" ry="16" fill="#f08a24"/><ellipse cx="1190" cy="796" rx="18" ry="14" fill="#e67a14"/></g>
+      <g id="heroFront"></g>
+      <!-- road sign -->
+      <g><rect x="676" y="676" width="8" height="70" fill="#6b4220"/><rect x="620" y="648" width="120" height="40" rx="6" fill="#2e6b34"/><text x="680" y="674" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="18" fill="#fff">EXIT 87</text></g>
+    </g>
+  </svg>
+  <div class="hero-title">
+    <div class="ribbon"><h1><span>Our Trip to</span>Taves Family Farms</h1></div>
+    <div class="hero-sub"><span>Abbotsford, BC</span><span>November 2026</span><span>Kamel, Mishel &amp; Gurkamal</span></div>
+  </div>
+  <span class="hgoat" aria-hidden="true"><b class="hsay">👈 Maa-aa! That way!</b><span class="hgbody" id="hgoat"></span></span>
+  <a class="start-sign" href="#stop1"><span class="board">Scroll to start <span class="arrow">↓</span></span><span class="post"></span></a>
+  <span class="pin route-pt" id="pin0" style="position:absolute;left:12%;bottom:15%;opacity:0" aria-hidden="true"><b></b></span>
+</section>
+
+<!-- ======== STOP 1 ======== -->
+<section class="stop" id="stop1">
+  <div class="wrap">
+    <div class="stop-head rise"><span class="pin route-pt"><b>1</b></span><div class="sign"><h2>The drive in</h2></div></div>
+    <div class="drive">
+      <div class="paper rise">
+        <p class="lead">Misty mountaintops, open highway and patchwork farmland. About 10 minutes off the Exit 87 ramp, we pulled up to the Applebarn on Gladwin Road.</p>
+        <div class="tip">
+          <svg viewBox="0 0 42 42" aria-hidden="true"><rect x="4" y="8" width="34" height="30" rx="5" fill="#c8352b"/><rect x="4" y="8" width="34" height="9" rx="4" fill="#962219"/><path d="M13 4v9M29 4v9" stroke="#3b2a1a" stroke-width="4" stroke-linecap="round"/><path d="M14 25l5 5 9-10" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p><b>Why so quiet?</b> The farm had closed for the 2026 season (it reopens in 2027), so we had the place almost to ourselves.</p>
+        </div>
+      </div>
+      <figure class="ph rise"><img src="jgfddf.jpeg" alt="Arriving at the Applebarn sign, 333 Gladwin Road" loading="lazy"><figcaption>Arriving at the Applebarn sign</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======== STOP 2 ======== -->
+<section class="stop right" id="stop2">
+  <div class="wrap">
+    <div class="stop-head rise"><span class="pin route-pt"><b>2</b></span><div class="sign"><h2>Our group photos</h2></div></div>
+    <p class="note rise" style="margin-bottom:26px">Posing with a rusty vintage truck the farm uses as a decoration.</p>
+    <div class="prints">
+      <figure class="ph rise"><img src="dfgbb.jpeg" alt="The three of us in front of the decorative vintage truck" loading="lazy"><figcaption>All three of us</figcaption></figure>
+      <figure class="ph rise"><img src="jfgd.jpeg" alt="Standing beside the decorative vintage truck" loading="lazy"><figcaption>The vintage truck</figcaption></figure>
+      <figure class="ph rise"><img src="yrejy.jpeg" alt="Standing beside the decorative truck up close" loading="lazy"><figcaption>Up close</figcaption></figure>
+      <figure class="ph rise"><img src="vgrew.jpeg" alt="Decorative green truck beside wooden benches" loading="lazy"><figcaption>Under the trees</figcaption></figure>
+    </div>
+    <div class="paper rise" style="padding-bottom:34px">
+      <h3>What we learned: a farm with deep roots</h3>
+      <div class="trailposts">
+        <div class="mile"><div class="stake">1934</div><p>Loren Taves's grandfather, “Opa,” settles in the Fraser Valley after leaving Ukraine</p></div>
+        <div class="mile"><div class="stake">1948</div><p>Opa trades his horse for a Red Cub tractor</p></div>
+        <div class="mile"><div class="stake">1969</div><p>Loren's father buys and clears this farm</p></div>
+        <div class="mile"><div class="stake">1990</div><p>Loren and Corinne open the Applebarn</p></div>
+        <div class="mile"><div class="stake">Today</div><p>The family heads into its fourth generation</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== STOP 3 ======== -->
+<section class="stop" id="stop3">
+  <div class="wrap">
+    <div class="stop-head rise"><span class="pin route-pt"><b>3</b></span><div class="sign"><h2>Meeting the animals</h2></div></div>
+    <div class="paper rise" style="margin-bottom:28px"><p class="lead">The fields were empty, but the animals live here all year. We fed the rabbits, took selfies with the mini horses and met the goats, sheep, llamas and turkeys.</p></div>
+    <div class="pen rise" aria-hidden="true">
+      <div class="grasspatch"></div>
+      <div class="fence top"></div>
+      <span class="walker" style="left:8%;bottom:120px;--d:26s;--w:104px" data-animal="sheep"></span>
+      <span class="walker" style="left:30%;bottom:86px;--d:19s;--dl:-7s;--w:100px" data-animal="goat"></span>
+      <span class="walker" style="left:55%;bottom:40px;--d:31s;--dl:-12s;--w:124px" data-animal="horse"></span>
+      <span class="walker" style="left:70%;bottom:130px;--d:36s;--dl:-20s;--w:96px" data-animal="pig"></span>
+      <span class="walker" style="left:18%;bottom:30px;--d:22s;--dl:-3s;--w:78px" data-animal="turkey"></span>
+      <span class="walker" style="left:45%;bottom:70px;--d:15s;--dl:-9s;--w:58px" data-animal="duck"></span>
+      <span class="walker" style="left:82%;bottom:52px;--d:24s;--dl:-16s;--w:64px" data-animal="rabbit"></span>
+      <span class="walker" style="left:62%;bottom:100px;--d:40s;--dl:-30s;--w:96px" data-animal="llama"></span>
+      <div class="fence bot"></div>
+    </div>
+    <p class="note rise" style="margin-bottom:16px">Pick an animal to filter the photos. Click a photo to see it bigger.</p>
+    <div class="legend rise" id="legend">
+      <button class="all" data-f="all" aria-pressed="true">All</button>
+      <button data-f="us" aria-pressed="false"><span data-icon="people"></span>Us</button>
+      <button data-f="horse" aria-pressed="false"><span data-icon="horse"></span>Mini horses</button>
+      <button data-f="sheep" aria-pressed="false"><span data-icon="sheep"></span>Sheep</button>
+      <button data-f="goat" aria-pressed="false"><span data-icon="goat"></span>Goats</button>
+      <button data-f="llama" aria-pressed="false"><span data-icon="llama"></span>Llamas</button>
+      <button data-f="rabbit" aria-pressed="false"><span data-icon="rabbit"></span>Rabbits</button>
+      <button data-f="bird" aria-pressed="false"><span data-icon="turkey"></span>Birds</button>
+      <button data-f="other" aria-pressed="false"><span data-icon="pig"></span>Pig</button>
+    </div>
+    <div class="album" id="album">
+      <figure class="ph" data-c="sheep"><img loading="lazy" src="sheep.jpeg" alt="Sheep walking toward the camera in a fenced field"><figcaption>Sheep</figcaption></figure>
+      <figure class="ph" data-c="us"><img loading="lazy" src="hthre.jpeg" alt="Group selfie with a mini horse"><figcaption>Group selfie</figcaption></figure>
+      <figure class="ph" data-c="rabbit"><img loading="lazy" src="h5ehh.jpeg" alt="Feeding a grey rabbit"><figcaption>Feeding a rabbit</figcaption></figure>
+      <figure class="ph" data-c="horse"><img loading="lazy" src="regv.jpeg" alt="Brown and white mini horse"><figcaption>Mini horse</figcaption></figure>
+      <figure class="ph" data-c="llama"><img loading="lazy" src="gvewr.jpeg" alt="Llamas in their pen"><figcaption>Llamas</figcaption></figure>
+      <figure class="ph" data-c="bird"><img loading="lazy" src="jtye.jpeg" alt="Turkey with its tail fanned out"><figcaption>Turkey</figcaption></figure>
+      <figure class="ph" data-c="us"><img loading="lazy" src="jtyejy.jpeg" alt="Selfie with a mini horse"><figcaption>Mini horse selfie</figcaption></figure>
+      <figure class="ph" data-c="goat"><img loading="lazy" src="mgh.jpeg" alt="Goats at the fence"><figcaption>Goats</figcaption></figure>
+      <figure class="ph" data-c="llama"><img loading="lazy" src="jyetjy.jpeg" alt="Llamas in their shelter"><figcaption>Llamas</figcaption></figure>
+      <figure class="ph" data-c="bird"><img loading="lazy" src="WhatsApp Image 2026-11-29 at 1.37.46 PM.jpeg" alt="White turkey in its pen"><figcaption>White turkey</figcaption></figure>
+      <figure class="ph" data-c="goat"><img loading="lazy" src="jyrj.jpeg" alt="Black and white goat"><figcaption>Goat</figcaption></figure>
+      <figure class="ph" data-c="rabbit"><img loading="lazy" src="hrhe.jpeg" alt="Grey rabbit"><figcaption>Rabbit</figcaption></figure>
+      <figure class="ph" data-c="horse"><img loading="lazy" src="ytejjy.jpeg" alt="Mini horse by the red barn"><figcaption>Mini horse</figcaption></figure>
+      <figure class="ph" data-c="other"><img loading="lazy" src="gfdh.jpeg" alt="Pig resting in straw"><figcaption>Pig</figcaption></figure>
+      <figure class="ph" data-c="bird"><img loading="lazy" src="vrewg.jpeg" alt="Turkey in front of a barn"><figcaption>Turkey</figcaption></figure>
+      <figure class="ph" data-c="goat"><img loading="lazy" src="vwger.jpeg" alt="Goats at the barn gate"><figcaption>Goats</figcaption></figure>
+      <figure class="ph" data-c="rabbit"><img loading="lazy" src="rthrt.jpeg" alt="Feeding a rabbit through the fence"><figcaption>Feeding a rabbit</figcaption></figure>
+      <figure class="ph" data-c="bird"><img loading="lazy" src="t4.jpeg" alt="Ducks in an enclosure"><figcaption>Ducks</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======== STOP 4 ======== -->
+<section class="stop right" id="stop4" style="overflow:hidden">
+  <div id="leaves" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="stop-head rise"><span class="pin route-pt"><b>4</b></span><div class="sign"><h2>Walking the grounds</h2></div></div>
+    <div class="cameo left rise" aria-hidden="true"><span class="path"></span><span class="stroller"><span class="face"><svg viewBox="0 0 60 110" aria-hidden="true">
+  <path d="M18 22 q-3 18 -1 30 q4 8 10 6 l10 0 q8 2 11 -6 q2 -14 -2 -30z" fill="#c09466"/>
+  <g class="lg b"><rect x="23" y="72" width="9" height="29" rx="4" fill="#26324f"/><ellipse cx="29" cy="102" rx="7" ry="3.6" fill="#1d1d1d"/></g>
+  <g class="lg a"><rect x="29" y="72" width="9" height="29" rx="4" fill="#2f3d60"/><ellipse cx="35" cy="102" rx="7" ry="3.6" fill="#262626"/></g>
+  <rect x="15" y="40" width="31" height="38" rx="10" fill="#6f6c43"/>
+  <rect x="27" y="41" width="8" height="33" fill="#1f1f1f"/><rect x="31" y="41" width="4" height="30" fill="#efe6d2"/>
+  <path d="M15 76 h31" stroke="#5b5935" stroke-width="3"/>
+  <rect x="27" y="33" width="8" height="9" fill="#e6b896"/>
+  <rect x="34" y="46" width="8" height="20" rx="4" fill="#77744a" transform="rotate(-28 38 46)"/>
+  <ellipse cx="48" cy="63" rx="9.5" ry="8" fill="#f08a24"/><path d="M44 57 q4 6 0 12 M52 57 q-4 6 0 12" stroke="#c96a12" stroke-width="1.4" fill="none"/><rect x="47" y="52" width="3" height="5" rx="1" fill="#4f7a2a"/>
+  <circle cx="44" cy="61" r="3.6" fill="#f26b1d"/>
+  <ellipse cx="31" cy="24" rx="11.5" ry="13" fill="#f2c9a6"/>
+  <path d="M19.5 22 q-2 14 1 24 q-3 -12 2 -20z M42 21 q4 12 0 26 q6 -10 3 -24z" fill="#c09466"/>
+  <path d="M18 20 q0 -17 13 -17 q14 0 14 17z" fill="#6e6b3c"/><rect x="17.5" y="16" width="28" height="7" rx="3.5" fill="#5f5c33"/>
+  <path d="M23 7 v9 M28 5 v11 M33 5 v11 M38 7 v9" stroke="#5f5c33" stroke-width="1"/>
+  <circle cx="30.5" cy="27" r="3.4" fill="rgba(255,255,255,.25)" stroke="#2a1f1a" stroke-width="1.2"/><circle cx="39" cy="27" r="3.1" fill="rgba(255,255,255,.25)" stroke="#2a1f1a" stroke-width="1.4"/>
+  <path d="M33.9 27 h2 M20.5 25.5 l6.5 1" stroke="#2a1f1a" stroke-width="1.1"/>
+  <path d="M31 33 q4 3 8 0" stroke="#8a4a35" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+</svg></span></span></div>
+    <p class="note rise" style="margin-bottom:26px">We walked past the slides, the pumpkin patch and the orchard, and tried to picture it full of families during Magic of Fall.</p>
+    <div class="grounds">
+      <figure class="ph rise"><img loading="lazy" src="yejy.jpeg" alt="Play structure with tube slides"><figcaption>The slides</figcaption></figure>
+      <figure class="ph rise"><img loading="lazy" src="6464.jpeg" alt="Pumpkin patch with a giant gnome statue"><figcaption>The pumpkin patch</figcaption></figure>
+      <figure class="ph rise"><img loading="lazy" src="jyrjjt.jpeg" alt="Rows of apple trees in the orchard"><figcaption>The apple orchard</figcaption></figure>
+      <figure class="ph rise"><img loading="lazy" src="646.jpeg" alt="Vintage tractor under the Magical Garden sign"><figcaption>The Magical Garden</figcaption></figure>
+      <figure class="ph rise"><img loading="lazy" src="gfj.jpeg" alt="Storybook cottage with a green roof"><figcaption>A storybook cottage</figcaption></figure>
+      <figure class="ph rise"><img loading="lazy" src="eryjjyy.jpeg" alt="The Petting Barn building"><figcaption>The Petting Barn</figcaption></figure>
+      <figure class="ph rise"><img loading="lazy" src="yte.jpeg" alt="Red Taves barn building"><figcaption>The red barn</figcaption></figure>
+    </div>
+    <div class="orchard paper rise">
+      <h3>What grows here</h3>
+      <p>Berries, apples (8 varieties), pumpkins, greenhouse veggies and sweet corn, all grown without spraying. Each field below is drawn to scale by acres.</p>
+      <div class="plots" role="img" aria-label="Acres by crop: berries 14, apples 12, pumpkins 7, greenhouses 4.5, sweet corn 3">
+        <div class="plot berry"><span>Berries 14 ac</span></div>
+        <div class="plot apple"><span>Apples 12 ac</span></div>
+        <div class="plot pump"><span>Pumpkins 7</span></div>
+        <div class="plot green"><span>Greenhouse 4.5</span></div>
+        <div class="plot corn"><span>Corn 3</span></div>
+      </div>
+    </div>
+    <div class="facts3">
+      <div class="paper rise">
+        <h3>In season</h3>
+        <div class="season-row">
+          <div class="s1"><b>Spring</b>Egg hunt in the orchard</div>
+          <div class="s2"><b>Summer</b>Sunflower garden</div>
+          <div class="s3"><b>Magic of Fall</b>Sept 12 – Oct 31: pumpkin patch, corn mazes, hayride, apple picking and a 150-foot slide</div>
+        </div>
+      </div>
+      <div class="paper rise">
+        <h3>Goji berries: 5 lb an hour</h3>
+        <p>Goji berries are so slow to pick (about 5 lb an hour) that they're one of B.C.'s priciest berries.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======== STOP 5 ======== -->
+<section class="stop" id="stop5">
+  <div class="wrap">
+    <div class="stop-head rise"><span class="pin route-pt"><b>5</b></span><div class="sign"><h2>The cidery</h2></div></div>
+    <div class="cameo rightside rise" aria-hidden="true"><span class="barrel"><svg viewBox="0 0 56 64" aria-hidden="true"><ellipse cx="28" cy="34" rx="24" ry="29" fill="#8a5a2b"/><rect x="4" y="5" width="48" height="56" rx="10" fill="#9c6633"/>
+  <path d="M4 18 h48 M4 48 h48" stroke="#4a4a4a" stroke-width="4"/><path d="M16 6 v54 M28 5 v56 M40 6 v54" stroke="#7d4f24" stroke-width="1.5"/>
+  <ellipse cx="28" cy="6" rx="24" ry="5" fill="#b07a42"/><rect x="20" y="24" width="16" height="16" rx="3" fill="#fff4d6"/><path d="M28 27 q-6 4 0 10 q6 -6 0 -10z" fill="#c8352b"/></svg></span><span class="stand"><svg viewBox="0 0 60 110" aria-hidden="true"><g class="gbounce">
+  <rect x="21" y="76" width="9" height="26" rx="4" fill="#262b38"/><rect x="31" y="76" width="9" height="26" rx="4" fill="#2c3242"/>
+  <ellipse cx="25" cy="103" rx="7" ry="3.6" fill="#1d1d1d"/><ellipse cx="37" cy="103" rx="7" ry="3.6" fill="#1d1d1d"/>
+  <rect x="11" y="46" width="8" height="28" rx="4" fill="#1a66bd"/><circle cx="15" cy="75" r="4" fill="#a8693f"/>
+  <rect x="14" y="42" width="34" height="40" rx="11" fill="#1f73d1"/>
+  <path d="M27 44 v14 M35 44 v12" stroke="#16263f" stroke-width="1.3"/>
+  <text x="22" y="72" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="13" fill="#e4644f">23</text>
+  <path d="M14 32 q-3 -28 18 -28 q21 0 18 28 q-2 13 -18 15 q-16 -2 -18 -15z" fill="#1f73d1"/>
+  <path d="M19 30 q-1 -20 13 -20 q14 0 13 20 q-2 10 -13 11 q-11 -1 -13 -11z" fill="#185fae"/>
+  <ellipse cx="32" cy="27" rx="10.5" ry="12" fill="#a8693f"/>
+  <path d="M21.5 25 q0 15 10.5 16 q10.5 -1 10.5 -16 q-2 7 -10.5 7 q-8.5 0 -10.5 -7z" fill="#2a1d16"/>
+  <path d="M26.5 31.5 q5.5 4.5 11 0 q-5.5 1.6 -11 0z" fill="#fff"/>
+  <path d="M24 20 q3 -2 6 0 M34 20 q3 -2 6 0" stroke="#1b1410" stroke-width="1.4" fill="none"/>
+  <rect x="23.5" y="21.5" width="7.5" height="5.5" rx="1.6" fill="rgba(255,255,255,.2)" stroke="#1d1d1d" stroke-width="1.3"/><rect x="33.5" y="21.5" width="7.5" height="5.5" rx="1.6" fill="rgba(255,255,255,.2)" stroke="#1d1d1d" stroke-width="1.3"/>
+  <path d="M31 24 h2.5" stroke="#1d1d1d" stroke-width="1.2"/>
+  <g class="gthumb"><rect x="40" y="46" width="13" height="8" rx="4" fill="#1a66bd"/><rect x="46" y="32" width="8" height="20" rx="4" fill="#1f73d1"/>
+    <rect x="44" y="25" width="12" height="11" rx="3.5" fill="#a8693f"/><path d="M50 28 h5.5 M50 31 h5.5 M50 34 h5" stroke="#7d4a2a" stroke-width="1.1" stroke-linecap="round"/><rect x="43.5" y="16" width="5" height="12" rx="2.5" fill="#a8693f" transform="rotate(-8 46 28)"/></g>
+</g></svg></span></div>
+    <div class="cider">
+      <div class="paper rise">
+        <p class="lead">We also stopped by the Taves Estate Cidery. Every cider has an animal on its label, like Genji the duck on the goji cider.</p>
+        <div class="bottles">
+          <div class="bottle"><svg viewBox="0 0 110 200" aria-hidden="true"><rect x="44" y="6" width="22" height="16" rx="3" fill="#c8352b"/><path d="M46 22 h18 v30 q26 14 26 44 v90 q0 8 -8 8 H28 q-8 0 -8 -8 V96 q0 -30 26 -44z" fill="#7a3b1a"/><rect x="22" y="100" width="66" height="64" rx="8" fill="#fff4d6"/><g transform="translate(30 112)"><ellipse cx="26" cy="30" rx="20" ry="13" fill="#fff"/><circle cx="40" cy="16" r="9" fill="#fff"/><path d="M47 16 l9 3 -9 3z" fill="#f08a24"/><circle cx="42" cy="14" r="1.6" fill="#3b2a1a"/><path d="M6 28 q20 10 40 0" fill="none" stroke="#c9b48a" stroke-width="2"/></g><text x="55" y="160" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="11" fill="#c8352b">GOJI</text></svg>Genji the Duck<br><small>Goji cider</small></div>
+          <div class="bottle"><svg viewBox="0 0 110 200" aria-hidden="true"><rect x="44" y="6" width="22" height="16" rx="3" fill="#5e9d34"/><path d="M46 22 h18 v30 q26 14 26 44 v90 q0 8 -8 8 H28 q-8 0 -8 -8 V96 q0 -30 26 -44z" fill="#3f6e2a"/><rect x="22" y="100" width="66" height="64" rx="8" fill="#fff4d6"/><g transform="translate(28 106)"><ellipse cx="26" cy="36" rx="20" ry="12" fill="#e9e4da"/><path d="M38 30 q4 -18 -2 -24" fill="none" stroke="#e9e4da" stroke-width="7" stroke-linecap="round"/><circle cx="37" cy="7" r="6" fill="#3b2a1a"/><path d="M42 7 l9 2 -9 3z" fill="#f08a24"/></g><text x="55" y="160" text-anchor="middle" font-family="Baloo 2, sans-serif" font-weight="800" font-size="10" fill="#3f6e2a">GOOSEBERRY</text></svg>The Goose<br><small>Gooseberry cider</small></div>
+        </div>
+        <p style="margin-top:14px"><b>Our favourites from the farm:</b> Pumpkin Butter and Apple Salsa.</p>
+      </div>
+      <div class="prints2">
+        <figure class="ph rise"><img loading="lazy" src="jhjdgf.jpeg" alt="Cidery taps including pumpkin and goji"><figcaption>Pumpkin and goji on tap</figcaption></figure>
+        <figure class="ph rise"><img loading="lazy" src="yjtt.jpeg" alt="Holding a Taves Estate Cidery shirt in the shop"><figcaption>Checking out the merch</figcaption></figure>
+      </div>
+    </div>
+    <div class="fun5" aria-hidden="true">
+      <span class="lane"></span>
+      <span class="bob5"><span class="tag">Bobbing for apples!</span><span class="dk l" data-animal="duck"></span><span class="tub"><span class="fl"><svg class="ap" viewBox="0 0 20 22"><circle cx="10" cy="13" r="8.5" fill="#c8352b"/><path d="M10 5 q1 -4 3 -5" stroke="#5a3b22" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="4" rx="3.2" ry="1.6" fill="#5e9d34" transform="rotate(-25 14 4)"/><ellipse cx="7" cy="10" rx="2" ry="3" fill="#fff" opacity=".35"/></svg></span><span class="fl f2"><svg class="ap" viewBox="0 0 20 22"><circle cx="10" cy="13" r="8.5" fill="#c8352b"/><path d="M10 5 q1 -4 3 -5" stroke="#5a3b22" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="4" rx="3.2" ry="1.6" fill="#5e9d34" transform="rotate(-25 14 4)"/><ellipse cx="7" cy="10" rx="2" ry="3" fill="#fff" opacity=".35"/></svg></span><span class="fl f3"><svg class="ap" viewBox="0 0 20 22"><circle cx="10" cy="13" r="8.5" fill="#c8352b"/><path d="M10 5 q1 -4 3 -5" stroke="#5a3b22" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="4" rx="3.2" ry="1.6" fill="#5e9d34" transform="rotate(-25 14 4)"/><ellipse cx="7" cy="10" rx="2" ry="3" fill="#fff" opacity=".35"/></svg></span><svg class="tubsvg" viewBox="0 0 160 60"><ellipse cx="80" cy="10" rx="76" ry="9" fill="#6fb7e0"/><path d="M4 10 q2 46 20 48 h112 q18 -2 20 -48 q-38 12 -76 12 q-38 0 -76 -12z" fill="#8a5a2b"/><path d="M8 26 h144 M14 44 h132" stroke="#4a4a4a" stroke-width="4"/><ellipse cx="80" cy="10" rx="76" ry="9" fill="none" stroke="#6e4a2b" stroke-width="4"/></svg></span><span class="dk r" data-animal="duck"></span></span>
+      <span class="walker thief" style="--d:22s;--dl:-3s;--w:100px"><span class="face" id="thief"></span></span>
+      <span class="crate5"><span class="pop"><svg class="ap" viewBox="0 0 20 22"><circle cx="10" cy="13" r="8.5" fill="#c8352b"/><path d="M10 5 q1 -4 3 -5" stroke="#5a3b22" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="4" rx="3.2" ry="1.6" fill="#5e9d34" transform="rotate(-25 14 4)"/><ellipse cx="7" cy="10" rx="2" ry="3" fill="#fff" opacity=".35"/></svg></span><span class="pop p2"><svg class="ap" viewBox="0 0 20 22"><circle cx="10" cy="13" r="8.5" fill="#c8352b"/><path d="M10 5 q1 -4 3 -5" stroke="#5a3b22" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="4" rx="3.2" ry="1.6" fill="#5e9d34" transform="rotate(-25 14 4)"/><ellipse cx="7" cy="10" rx="2" ry="3" fill="#fff" opacity=".35"/></svg></span><svg class="crate" viewBox="0 0 120 70"><rect x="2" y="12" width="116" height="56" rx="4" fill="#c08a4c"/><path d="M2 30 h116 M2 50 h116" stroke="#8a5a2b" stroke-width="4"/><g fill="#c8352b"><circle cx="18" cy="12" r="10"/><circle cx="40" cy="9" r="10"/><circle cx="62" cy="12" r="10"/><circle cx="84" cy="9" r="10"/><circle cx="104" cy="12" r="10"/></g><text x="60" y="45" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="13" fill="#5a3b22">APPLES</text></svg><span class="tk" data-animal="turkey"></span><b class="gob">Gobble gobble!</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ======== STOP 6 ======== -->
+<section class="stop right" id="stop6">
+  <div class="wrap">
+    <div class="stop-head rise"><span class="pin route-pt"><b>6</b></span><div class="sign"><h2>What we took home</h2></div></div>
+    <div class="posts">
+      <div class="signpost rise"><div class="sign"><div class="q">“You just can't make a living off of a small plot of land.”</div><p>Corinne told us the farm added tourism and U-pick to keep going. Apples are still the number one seller.</p><span class="who">Corinne Taves</span></div><div class="legs"><i></i><i></i></div></div>
+      <div class="signpost rise"><div class="sign"><div class="q">A crop failure cost about $120,000.</div><p>Loren worried about “our loyal public in the years to come,” not just the money.</p><span class="who">Loren Taves, <a href="https://vancouver.citynews.ca/2024/09/25/popular-fraser-valley-apple-u-pick-disease/" target="_blank" rel="noopener">CityNews</a></span></div><div class="legs"><i></i><i></i></div></div>
+      <div class="signpost rise"><div class="sign"><div class="q">Different crops, same needs.</div><p>Water, light and care. Like the farm, we grow by supporting our neighbours.</p><span class="who">Our reflection</span></div><div class="legs"><i></i><i></i></div></div>
+    </div>
+    <div class="partners rise">
+      <strong>The farm works with:</strong>
+      <a href="https://tiabc.ca/" target="_blank" rel="noopener">Tourism Industry Association of BC</a>
+      <a href="https://www.happyherd.org/" target="_blank" rel="noopener">Happy Herd</a>
+      <a href="https://archway.ca/" target="_blank" rel="noopener">Archway Community Services</a>
+    </div>
+    <div class="fun6" aria-hidden="true">
+      <span class="lane"></span>
+      <span class="count">Counting sheep… <b class="n">1</b> 💤</span>
+      <span class="fence6"><svg viewBox="0 0 120 70"><rect x="10" y="8" width="12" height="62" rx="3" fill="#8a5a2b"/><rect x="98" y="8" width="12" height="62" rx="3" fill="#8a5a2b"/><rect x="2" y="18" width="116" height="10" rx="4" fill="#a8743c"/><rect x="2" y="42" width="116" height="10" rx="4" fill="#a8743c"/></svg></span>
+      <span class="jumper" data-animal="sheep"></span><span class="jumper" data-animal="sheep" style="animation-delay:-2.4s"></span><span class="jumper" data-animal="sheep" style="animation-delay:-4.8s"></span>
+      <span class="walker parade" style="--d:26s;--dl:-6s;--w:190px"><span class="face"><span class="bun" data-animal="rabbit"></span><span class="bun b2" data-animal="rabbit"></span><span class="mini" data-animal="horse"></span></span></span>
+      <span class="llama6"><span class="spin6" data-animal="llama"></span><b class="note">♪</b><b class="note n2">♫</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- ======== STOP 7 ======== -->
+<section class="stop" id="stop7">
+  <div class="wrap">
+    <div class="stop-head rise"><span class="pin route-pt"><b>7</b></span><div class="sign"><h2>Our connections to farming</h2></div></div>
+    <p class="note rise" style="margin-bottom:34px">From Canada to India to Jordan, each of us has a link to farming. Click a name to read more.</p>
+    <div class="people" id="people"></div>
+  </div>
+</section>
+
+<!-- ======== STOP 8: drive-in at dusk ======== -->
+<div class="dusk">
+<section class="stop right" id="stop8">
+  <div class="wrap">
+    <div class="stop-head rise"><span class="pin route-pt"><b>8</b></span><div class="sign"><h2>Our vlog &amp; interview</h2></div></div>
+    <div class="screens">
+      <div class="screen rise"><div class="frame" id="video-vlog"></div><div class="legs2"><i></i><i></i></div><h3>The Vlog</h3></div>
+      <div class="screen rise"><div class="frame" id="video-interview"></div><div class="legs2"><i></i><i></i></div><h3>The Interview</h3></div>
+    </div>
+    <div class="fun8" aria-hidden="true">
+      <span class="lane"></span>
+      <span class="walker ducks" style="--d:34s;--dl:-9s;--w:150px"><span class="face" id="duckRow"></span></span>
+      <span class="hay"><span class="peek" data-animal="rabbit"></span><svg class="bale" viewBox="0 0 110 70"><rect x="2" y="6" width="106" height="62" rx="14" fill="#e8b84a"/><path d="M10 22h90M10 38h90M10 54h90" stroke="#c99a2e" stroke-width="3" stroke-linecap="round"/><rect x="30" y="6" width="7" height="62" fill="#a8762a"/><rect x="72" y="6" width="7" height="62" fill="#a8762a"/></svg></span>
+      <span class="chase go"><span class="dust"><i></i><i></i><i></i></span><span class="runner gt" data-animal="goat"></span><span class="runner ck" id="ck1"></span><span class="runner ck" id="ck2"></span><b class="yell">Bawk! Bawk!</b></span>
+      <span class="chase back"><span class="runner gt" data-animal="goat"></span><span class="runner ck" id="ck3"></span><span class="runner ck" id="ck4"></span><b class="yell">Maa-aa! 😱</b><span class="dust"><i></i><i></i><i></i></span></span>
+    </div>
+  </div>
+</section>
+<span class="route-pt" id="pinEnd" aria-hidden="true"></span>
+<svg class="night-hills" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 Q240 10 480 60 T960 50 T1440 40 V140 H0Z" fill="#4d3570"/><path d="M0 110 Q360 60 720 100 T1440 90 V140 H0Z" fill="#3d2a5c"/><g fill="#2b1d43"><path d="M1100 92 l30 -26 30 26 v30 h-60z"/><rect id="homeDoor" x="1122" y="104" width="14" height="18" rx="2" fill="#1d1430"/><rect x="1166" y="70" width="16" height="52" rx="8"/></g><circle cx="1140" cy="104" r="4" fill="#ffd447"/></svg>
+</div>
+</main>
+
+<footer>
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <section class="wrap game" id="game" aria-labelledby="game-title">
+    <h2 id="game-title">Bonus: the apple catch</h2>
+    <p>Apples are still the farm's number one seller. Move the basket to catch as many as you can in 30 seconds. Pumpkins are worth 3!</p>
+    <div class="hud" aria-live="polite"><span>Score <b id="gScore">0</b></span><span>Time <b id="gTime">30</b></span><span>Best <b id="gBest">0</b></span></div>
+    <div class="field" id="gField">
+      <canvas id="gCanvas" width="860" height="420" aria-label="Apple catch game: move the basket with the mouse, finger or arrow keys"></canvas>
+      <div class="overlay" id="gOver">
+        <h3 id="gTitle">Ready to pick?</h3>
+        <p id="gMsg">Use your mouse, your finger, or the arrow keys. Red apple = 1 point, pumpkin = 3 points. Don't let the worms in!</p>
+        <button type="button" id="gStart">Start picking</button>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="gate">
+      <div>
+        <h2>End of the trip. Want to visit?</h2>
+        <p>For hours, events and more info, check the official website.</p>
+        <a class="btn" href="https://www.tavesfamilyfarms.com/" target="_blank" rel="noopener">tavesfamilyfarms.com</a>
+      </div>
+      <div>
+        <h3>Address</h3>
+        <p>333 Gladwin Road<br>Abbotsford, BC</p>
+        <p style="margin-top:8px"><a href="https://www.google.com/maps/search/?api=1&query=333+Gladwin+Road+Abbotsford+BC" target="_blank" rel="noopener">Open in Google Maps</a></p>
+      </div>
+      <div>
+        <h3>Season</h3>
+        <p>Closed for 2026. Reopens in 2027.</p>
+      </div>
+    </div>
+    <div class="small"><span>A student project about our trip, not the official Taves Family Farms website.</span><span>By Kamel, Mishel &amp; Gurkamal · Photos from our visit, November 2026</span></div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dName">
+  <div class="dcard">
+    <div class="dphoto" id="dPhoto"></div>
+    <div class="dbody">
+      <button class="x" id="dClose" aria-label="Close"><svg viewBox="0 0 18 18"><path d="M3 3l12 12M15 3L3 15" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></button>
+      <div class="goat-track" aria-hidden="true"><span class="walker" style="--d:12s" data-animal="goat"></span></div>
+      <h2 id="dName"></h2>
+      <div id="dText"></div>
+    </div>
+  </div>
+</dialog>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="close" aria-label="Close photo"><svg viewBox="0 0 22 22"><path d="M4 4l14 14M18 4L4 18" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round"/></svg></button>
+  <button class="prev" aria-label="Previous photo"><svg viewBox="0 0 22 22"><path d="M14 3L6 11l8 8" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="next" aria-label="Next photo"><svg viewBox="0 0 22 22"><path d="M8 3l8 8-8 8" fill="none" stroke="#3b2a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<script>
+/* ===== Content you can edit ===== */
+const TEAM = [
+  { name: "Kamel", from: "From Jordan", photo: "kamel.jpeg", pos: "50% 72%", dpos: "50% 80%", greeting: "Hi, I'm Kamel!",
+    text: [
+      "I'm from Jordan, and farms have always been a special place for me. When I was young, I spent a lot of time on my grandfather's farm. I watered the trees and searched for eggs the chickens hid around the farm. Those days were some of the best memories of my childhood.",
+      "That's why visiting Taves Family Farms meant a lot to me. Seeing the animals, the apple trees and the open land reminded me of home.",
+      "One of my biggest goals is to have my own farm one day. I want chickens, sheep and lots of trees, a beautiful view, and a place where family and friends can hang out. A farm isn't just a place to work. For me, it's a place to live, relax and feel at home."
+    ],
+    dream: "kamel-dream-farm.jpeg" },
+  { name: "Mishel", from: "From Abbotsford, BC", photo: "mishel.jpeg", pos: "62% 22%", greeting: "Hi, I'm Mishel!",
+    text: [
+      "I'm Canadian-born and live in Abbotsford, BC, right on the edge of Taves Family Farms.",
+      "The Taves family is a big part of my community. They are my landlords and my employers, but I'd also call them family friends.",
+      "I'm studying for my social work degree, which is why community connections like this matter so much to me."
+    ],
+    extra: { src: "mishel-pumpkins.jpeg", alt: "A small dog sitting on pumpkins in a yellow wheelbarrow at the farm", cap: "Pumpkins and a little helper" } },
+  { name: "Gurkamal", from: "From India", photo: "gurkamal.jpeg", pos: "42% 52%", dpos: "42% 50%", greeting: "Hi, I'm Gurkamal!",
+    text: [
+      "I have a strong connection to dairy farming in India. It has been an important part of my family and my community.",
+      "Growing up with these connections helped me appreciate the hard work, the relationships and the support within farming communities.",
+      "I'm an international student at the University of the Fraser Valley (UFV) in Abbotsford, BC, studying for a Bachelor of Science in Biology. Being a student has shown me how community connections create a sense of belonging and support."
+    ],
+    extra: { src: "gurkamal-cows.jpeg", alt: "Black and white dairy cows standing and resting in a farmyard in India", cap: "Dairy cows back in India" } },
+];
+const VIDEOS = { vlog: "https://youtu.be/UCYdeRrkmVs", interview: "https://youtu.be/-8o-Otu29K0" };
+
+/* ===== Drawn animals (facing right) ===== */
+const C = {ink:"#3b2a1a"};
+const LEGS = (xs, y, h, fill, hoof) => xs.map((x,i)=>`<g class="lg ${i%2?'b':'a'}"><rect x="${x}" y="${y}" width="7" height="${h}" rx="3" fill="${fill}"/>${hoof?`<rect x="${x}" y="${y+h-4}" width="7" height="5" rx="2" fill="${hoof}"/>`:''}</g>`).join('');
+const ANIMALS = {
+  people: `<svg viewBox="0 0 120 90"><g fill="#3b2a1a"><circle cx="34" cy="34" r="11"/><path d="M16 84c0-20 8-32 18-32s18 12 18 32z"/><circle cx="86" cy="34" r="11"/><path d="M68 84c0-20 8-32 18-32s18 12 18 32z"/></g><g fill="#c8352b"><circle cx="60" cy="28" r="13"/><path d="M38 86c0-24 10-38 22-38s22 14 22 38z"/></g></svg>`,
+  sheep: `<svg viewBox="0 0 120 90">${LEGS([34,46,72,84],58,24,C.ink)}
+    <g fill="#f7f1e3" stroke="#e0d3b6" stroke-width="2"><circle cx="40" cy="50" r="16"/><circle cx="56" cy="40" r="18"/><circle cx="74" cy="42" r="17"/><circle cx="88" cy="52" r="14"/><circle cx="62" cy="58" r="17"/><circle cx="42" cy="60" r="12"/><circle cx="80" cy="62" r="12"/></g>
+    <g class="hd"><ellipse cx="99" cy="46" rx="11" ry="13" fill="${C.ink}"/><ellipse cx="90" cy="38" rx="8" ry="3.5" fill="${C.ink}" transform="rotate(-25 90 38)"/><circle cx="97" cy="33" r="6.5" fill="#f7f1e3"/><circle cx="103" cy="43" r="1.8" fill="#fff"/></g></svg>`,
+  goat: `<svg viewBox="0 0 120 90">${LEGS([36,48,74,86],56,26,"#f4f1ea",C.ink)}
+    <path d="M32 44 l-10 -9" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="62" cy="50" rx="32" ry="17" fill="#f7f5f0"/><ellipse cx="56" cy="46" rx="15" ry="10" fill="#2b2622"/>
+    <g class="hd"><path d="M86 44 L95 24 L105 28 L96 52Z" fill="#f7f5f0"/><ellipse cx="104" cy="27" rx="11" ry="8" fill="#2b2622"/><path d="M99 20 q-2 -11 -9 -13" fill="none" stroke="#c9b48a" stroke-width="3.5" stroke-linecap="round"/><ellipse cx="96" cy="26" rx="7" ry="3" fill="#2b2622" transform="rotate(20 96 26)"/><path d="M110 33 l-1 9 l-4 -8z" fill="#2b2622"/><circle cx="107" cy="25" r="1.6" fill="#fff"/></g></svg>`,
+  horse: `<svg viewBox="0 0 130 100">${LEGS([38,50,82,94],60,30,"#a0522d","#fff")}
+    <path d="M30 48 q-14 8 -8 30 q6 -14 12 -22" fill="#efe3c8"/>
+    <ellipse cx="66" cy="52" rx="36" ry="19" fill="#fff"/><ellipse cx="78" cy="47" rx="19" ry="14" fill="#a0522d"/><ellipse cx="46" cy="56" rx="11" ry="9" fill="#a0522d"/>
+    <g class="hd"><path d="M90 44 L102 18 L114 22 L104 52Z" fill="#a0522d"/><path d="M100 18 q-10 10 -12 28 l6 -2 q2 -14 10 -24z" fill="#f3e6c4"/><ellipse cx="116" cy="28" rx="13" ry="8" fill="#a0522d" transform="rotate(30 116 28)"/><ellipse cx="119" cy="30" rx="4" ry="7" fill="#fff" transform="rotate(30 119 30)"/><path d="M106 14 l3 -8 3 8z" fill="#a0522d"/><circle cx="111" cy="24" r="1.8" fill="${C.ink}"/></g></svg>`,
+  pig: `<svg viewBox="0 0 120 90">${LEGS([40,50,72,82],60,18,"#2e2e2e")}
+    <path d="M30 46 q-8 -2 -6 -8 q3 4 6 2" fill="none" stroke="#3a3a3a" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="62" cy="52" rx="33" ry="21" fill="#3a3a3a"/>
+    <g class="hd"><ellipse cx="94" cy="52" rx="15" ry="13" fill="#3a3a3a"/><ellipse cx="108" cy="56" rx="6" ry="5" fill="#c98b8b"/><circle cx="106.5" cy="55" r="1.2" fill="${C.ink}"/><circle cx="109.5" cy="55" r="1.2" fill="${C.ink}"/><path d="M88 40 l6 -10 l4 12z" fill="#2e2e2e"/><circle cx="99" cy="48" r="1.7" fill="#fff"/></g></svg>`,
+  turkey: `<svg viewBox="0 0 110 100"><g class="fan">${[-60,-35,-12,12,35,60].map(a=>`<ellipse cx="38" cy="30" rx="11" ry="30" fill="${Math.abs(a)>40?'#8a5a2b':'#6b4220'}" stroke="#d9b98a" stroke-width="2" transform="rotate(${a} 38 60)"/>`).join('')}</g>
+    ${LEGS([44,56],70,24,"#e08a3c")}
+    <ellipse cx="52" cy="62" rx="22" ry="17" fill="#2e2318"/>
+    <g class="hd"><path d="M66 56 q8 -18 6 -26" stroke="#2e2318" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="74" cy="28" r="8" fill="#8fb4d6"/><path d="M80 28 l7 3 -7 2z" fill="#e0b04a"/><path d="M76 34 q2 10 -3 12 q-2 -6 0 -12z" fill="#c8352b"/><circle cx="76" cy="26" r="1.6" fill="${C.ink}"/></g></svg>`,
+  duck: `<svg viewBox="0 0 90 80">${LEGS([36,48],54,16,"#f08a24")}
+    <path d="M14 40 q-6 -10 6 -8" fill="#fff"/><ellipse cx="42" cy="44" rx="28" ry="16" fill="#fff" stroke="#e6e0d4" stroke-width="2"/><path d="M28 40 q14 10 28 0" fill="none" stroke="#e0d8c6" stroke-width="2"/>
+    <g class="hd"><circle cx="66" cy="26" r="11" fill="#fff" stroke="#e6e0d4" stroke-width="2"/><path d="M60 34 q4 6 2 10" stroke="#fff" stroke-width="10"/><path d="M75 25 q12 1 12 5 q-6 3 -12 1z" fill="#f08a24"/><circle cx="69" cy="22" r="1.8" fill="${C.ink}"/></g></svg>`,
+  rabbit: `<svg viewBox="0 0 90 80"><g class="hop"><ellipse cx="40" cy="54" rx="24" ry="17" fill="#a9a39a"/><circle cx="16" cy="50" r="6" fill="#fff"/><ellipse cx="36" cy="70" rx="12" ry="5" fill="#97918a"/>
+    <g class="hd"><circle cx="64" cy="44" r="12" fill="#a9a39a"/><ellipse cx="60" cy="20" rx="5" ry="16" fill="#a9a39a" transform="rotate(-10 60 20)"/><ellipse cx="68" cy="20" rx="5" ry="16" fill="#a9a39a" transform="rotate(12 68 20)"/><ellipse cx="68" cy="20" rx="2" ry="11" fill="#e9b7b7" transform="rotate(12 68 20)"/><circle cx="68" cy="41" r="1.8" fill="${C.ink}"/><circle cx="75" cy="47" r="2" fill="#e9a0a0"/></g></g></svg>`,
+  llama: `<svg viewBox="0 0 110 120">${LEGS([30,42,66,78],76,36,"#e7dcc6")}
+    <ellipse cx="56" cy="68" rx="32" ry="18" fill="#f1e8d4"/><path d="M26 62 q-8 0 -8 8" stroke="#f1e8d4" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <g class="hd"><path d="M74 64 L80 18 L94 18 L90 66Z" fill="#f1e8d4"/><ellipse cx="92" cy="18" rx="13" ry="9" fill="#f1e8d4"/><path d="M82 10 l2 -10 5 9z M90 9 l3 -10 4 10z" fill="#e2d3b4"/><ellipse cx="102" cy="21" rx="4" ry="3" fill="#cdbb98"/><circle cx="94" cy="15" r="1.8" fill="${C.ink}"/></g></svg>`,
+};
+const animalSvg = t => `<span class="face">${ANIMALS[t]}</span>`;
+const chicken = (body, wing) => `<svg viewBox="0 0 70 72">${LEGS([27,37],52,16,"#e0a23a")}
+  <path d="M16 38 q-12 -16 -3 -22 q3 9 10 13z" fill="${body}"/><ellipse cx="34" cy="42" rx="21" ry="15" fill="${body}"/>
+  <ellipse class="wg" cx="31" cy="40" rx="11" ry="7" fill="${wing}"/>
+  <ellipse cx="47" cy="30" rx="8" ry="11" fill="${body}"/><circle cx="52" cy="22" r="9" fill="${body}"/>
+  <path d="M46 15 q1 -8 5 -3 q2 -7 6 -1 q4 -4 4 3z" fill="#c8352b"/><path d="M60 21 l9 3 -9 3z" fill="#f0a22a"/>
+  <ellipse cx="58" cy="30" rx="2.6" ry="4" fill="#c8352b"/><circle cx="55" cy="19" r="1.7" fill="${C.ink}"/></svg>`;
+[['ck1','#fff','#ece4d4'],['ck2','#b8632a','#8e4a1e'],['ck3','#b8632a','#8e4a1e'],['ck4','#fff','#ece4d4']].forEach(([id,b,w]) => { const el = document.getElementById(id); if (el) el.innerHTML = chicken(b, w); });
+const thief = document.getElementById('thief');
+if (thief) thief.innerHTML = ANIMALS.goat + `<svg class="ap" viewBox="0 0 20 22"><circle cx="10" cy="13" r="8.5" fill="#c8352b"/><path d="M10 5 q1 -4 3 -5" stroke="#5a3b22" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse cx="14" cy="4" rx="3.2" ry="1.6" fill="#5e9d34" transform="rotate(-25 14 4)"/><ellipse cx="7" cy="10" rx="2" ry="3" fill="#fff" opacity=".35"/></svg>`;
+/* opening scene: a goat pointing at the start sign, plus animals around the farm */
+const hgoat = document.getElementById('hgoat');
+if (hgoat) hgoat.innerHTML = ANIMALS.goat.replace('<g class="lg b"><rect x="86"', '<g class="pointleg"><rect x="86"');
+const nest = (svg, x, y, w, cls = '') => { const vb = svg.match(/viewBox="0 0 (\d+) (\d+)"/); const h = w * vb[2] / vb[1];
+  return `<g class="${cls}">${svg.replace('<svg ', `<svg x="${x}" y="${y - h}" width="${w}" height="${h}" overflow="visible" `)}</g>`; };
+const heroFarm = document.getElementById('heroFarm'), heroFront = document.getElementById('heroFront');
+if (heroFarm) heroFarm.innerHTML =
+  nest(chicken('#fff', '#ece4d4'), 872, 624, 34, 'peck') + nest(chicken('#b8632a', '#8e4a1e'), 980, 626, 32, 'peck p2') +
+  nest(ANIMALS.sheep, 700, 616, 64) + nest(ANIMALS.sheep, 770, 622, 54) +
+  nest(ANIMALS.horse, 1110, 604, 80);
+if (heroFront) heroFront.innerHTML =
+  `<g class="hrun"><g class="hflip">${nest(ANIMALS.rabbit, 960, 850, 46)}</g></g>` +
+  nest(ANIMALS.duck, 1330, 820, 44, 'hroll') + nest(ANIMALS.duck.replace(/#fff"/g, '#ffd84a"'), 1376, 826, 24, 'hroll');
+const sheepN = document.querySelector('.fun6 .count .n');
+if (sheepN) { let n = 1; setInterval(() => { if (document.hidden || calm.matches) return; n = n % 99 + 1; sheepN.textContent = n; sheepN.style.animation = 'none'; void sheepN.offsetWidth; sheepN.style.animation = ''; }, 2400); }
+const duckRow = document.getElementById('duckRow');
+if (duckRow) { const baby = ANIMALS.duck.replace(/#fff"/g, '#ffd84a"').replace(/#e6e0d4|#e0d8c6/g, '#e8b92e');
+  duckRow.innerHTML = `<span class="baby">${baby}</span><span class="baby">${baby}</span><span class="baby">${baby}</span><span class="mama">${ANIMALS.duck}</span>`; }
+document.querySelectorAll('[data-animal]').forEach(el => el.innerHTML = animalSvg(el.dataset.animal));
+document.querySelectorAll('[data-icon]').forEach(el => { el.outerHTML = ANIMALS[el.dataset.icon].replace('<svg','<svg aria-hidden="true"'); });
+
+/* ===== People ===== */
+const people = document.getElementById('people');
+TEAM.forEach((m,i) => {
+  const b = document.createElement('button');
+  b.className = 'person rise';
+  b.innerHTML = `<span class="disc">${m.photo?`<img src="${m.photo}" alt=""${m.pos?` style="object-position:${m.pos}"`:''}>`:`<span class="ini">${m.name[0]}</span>`}</span>
+    <span class="name">${m.name}</span><span class="from">${m.from}</span><span class="read">Read my story</span>`;
+  b.addEventListener('click', () => openPerson(i));
+  people.appendChild(b);
+});
+const dlg = document.getElementById('dlg');
+function openPerson(i){
+  const m = TEAM[i];
+  document.getElementById('dName').textContent = m.greeting || m.name;
+  document.getElementById('dPhoto').innerHTML = m.photo ? `<img src="${m.photo}" alt="${m.name}"${(m.dpos||m.pos)?` style="object-position:${m.dpos||m.pos.split(' ')[0]+' 60%'}"`:''}>` : `<span class="ini">${m.name[0]}</span>`;
+  let html = m.text.length ? m.text.map(p=>`<p>${p}</p>`).join('') : `<div class="placeholder">${m.name}'s story about farming is coming soon.</div>`;
+  if (m.extra) html += `<figure class="dream"><img src="${m.extra.src}" alt="${m.extra.alt}"><figcaption>${m.extra.cap}</figcaption></figure>`;
+  if (m.dream) html += `<figure class="dream"><img src="${m.dream}" alt="${m.name}'s dream farm"><figcaption>My dream farm</figcaption></figure>`;
+  document.getElementById('dText').innerHTML = html;
+  const look = [kamel.querySelector('.kbody svg'), document.querySelector('#stop4 .stroller svg'), document.querySelector('#stop5 .stand svg')][i];
+  const track = dlg.querySelector('.goat-track');
+  track.querySelector('.dancer')?.remove(); // the goat keeps walking; the person dances next to it
+  if (look) { track.classList.add('has-dancer'); track.insertAdjacentHTML('beforeend', `<span class="dancer">${look.outerHTML.replace(/id="kfy"/, 'id="kfy2"').replace(/url\(#kfy\)/g, 'url(#kfy2)')}</span>`); }
+  dlg.showModal();
+}
+document.getElementById('dClose').onclick = () => dlg.close();
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+/* ===== Videos (thumbnail; plays inline when hosted, opens YouTube from a local file) ===== */
+const ytId = u => (u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/)||[])[1];
+for (const [k,u] of Object.entries(VIDEOS)) {
+  const el = document.getElementById('video-'+k), id = u && ytId(u);
+  if (!id) { el.innerHTML = '<div class="soon">Video coming soon</div>'; continue; }
+  el.innerHTML = `<a class="yt" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener" aria-label="Play the ${k}"><img src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt=""><span class="play"><svg viewBox="0 0 30 30"><path d="M4 2l24 13L4 28z" fill="#fff"/></svg></span></a>`;
+  if (location.protocol !== 'file:') el.querySelector('a').addEventListener('click', e => {
+    e.preventDefault();
+    el.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1" title="${k}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+  });
+}
+
+/* ===== Filters ===== */
+const legend = document.getElementById('legend');
+legend.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  legend.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const f = b.dataset.f;
+  document.querySelectorAll('#album .ph').forEach(p => p.classList.toggle('hide', f !== 'all' && p.dataset.c !== f));
+  requestAnimationFrame(buildRoute);
+});
+
+/* ===== Lightbox ===== */
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap');
+let list = [], idx = 0;
+const show = () => { const f = list[idx], im = f.querySelector('img'); lbImg.src = im.getAttribute('src'); lbImg.alt = im.alt; lbCap.textContent = f.querySelector('figcaption')?.textContent || ''; };
+document.addEventListener('click', e => {
+  const f = e.target.closest('figure.ph'); if (!f) return;
+  list = [...document.querySelectorAll('figure.ph')].filter(x => !x.classList.contains('hide'));
+  idx = list.indexOf(f); show(); lb.classList.add('open');
+});
+const step = d => { idx = (idx + d + list.length) % list.length; show(); };
+lb.querySelector('.prev').onclick = () => step(-1);
+lb.querySelector('.next').onclick = () => step(1);
+lb.querySelector('.close').onclick = () => lb.classList.remove('open');
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+document.addEventListener('keydown', e => {
+  if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') lb.classList.remove('open');
+  if (e.key === 'ArrowLeft') step(-1);
+  if (e.key === 'ArrowRight') step(1);
+});
+
+/* ===== Ambient: leaves + stars ===== */
+const leaves = document.getElementById('leaves');
+for (let i = 0; i < 14; i++) {
+  const l = document.createElement('i'); l.className = 'leaf';
+  l.style.left = (Math.random()*100) + '%';
+  l.style.animationDuration = (9 + Math.random()*9) + 's';
+  l.style.animationDelay = (-Math.random()*18) + 's';
+  l.style.background = ['#f08a24','#c8352b','#e0b04a','#d9661f'][i%4];
+  leaves.appendChild(l);
+}
+const stars = document.getElementById('stars');
+for (let i = 0; i < 40; i++) { const s = document.createElement('i'); s.style.left = Math.random()*100+'%'; s.style.top = Math.random()*100+'%'; s.style.animationDelay = -Math.random()*3+'s'; stars.appendChild(s); }
+
+/* ===== Reveal ===== */
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+document.querySelectorAll('.rise').forEach(el => io.observe(el));
+
+/* ===== The route + tractor (signature interaction) ===== */
+const map = document.getElementById('map'), svg = document.getElementById('route');
+const pDots = document.getElementById('dots'), pTrail = document.getElementById('trail'), pBase = document.getElementById('trailBase');
+const tractor = document.getElementById('tractor'), flip = tractor.querySelector('.flip');
+const wheels = [document.getElementById('wheelBig'), document.getElementById('wheelSmall')];
+let LUT = [], L = 0, pinLens = [];
+function center(el){ const r = el.getBoundingClientRect(), m = map.getBoundingClientRect(); return { x: r.left - m.left + r.width/2, y: r.top - m.top + r.height/2 }; }
+function buildRoute(){
+  map.classList.add('measuring'); // measure pins where they will be, not mid slide-in
+  const W = map.offsetWidth, H = map.offsetHeight;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px';
+  const mTop = map.getBoundingClientRect().top;
+  const pts = [center(document.getElementById('pin0'))];
+  const pins = [];
+  // the road keeps to the side margins and only crosses the page in the grass between stops
+  document.querySelectorAll('.stop').forEach(sec => {
+    const pin = sec.querySelector('.pin.route-pt'); if (!pin) return;
+    const r = sec.getBoundingClientRect(), wr = sec.querySelector('.wrap').getBoundingClientRect();
+    const gutter = Math.max(36, wr.left - map.getBoundingClientRect().left);
+    const x = sec.classList.contains('right') ? W - gutter / 2 : gutter / 2;
+    const top = r.top - mTop, bot = r.bottom - mTop, py = center(pin).y;
+    pts.push({ x, y: top + 40 }, { x, y: py }, { x, y: bot - 30 });
+    pins.push({ el: pin, y: py });
+  });
+  pts.push(center(document.getElementById('pinEnd')));
+  map.classList.remove('measuring');
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i-1], b = pts[i], dy = b.y - a.y;
+    if (Math.abs(a.x - b.x) < 1) d += ` L ${b.x} ${b.y}`;
+    else d += ` C ${a.x} ${a.y + dy*.55}, ${b.x} ${b.y - dy*.55}, ${b.x} ${b.y}`;
+  }
+  [pDots, pTrail, pBase].forEach(p => p.setAttribute('d', d));
+  L = pDots.getTotalLength();
+  pTrail.style.strokeDasharray = pBase.style.strokeDasharray = `${L} ${L}`;
+  const N = 1400; LUT = [];
+  for (let i = 0; i <= N; i++) { const s = L*i/N, p = pDots.getPointAtLength(s); LUT.push({ s, x: p.x, y: p.y }); }
+  pinLens = pins.map(({ el, y }) => { const q = LUT.find(q => q.y >= y) || LUT[LUT.length-1]; return { el, s: q.s }; });
+  tractor.classList.toggle('under', W < 1200);
+  onScroll();
+}
+let curV = 0, curS = -1, targetS = 0, curTilt = 0, curDir = 1, ticking = false, lastT = 0;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+function ptAt(len){ // interpolate the lookup table: smooth and cheap
+  const f = Math.max(0, Math.min(1, len / L)) * (LUT.length - 1), i = Math.floor(f), t = f - i;
+  const a = LUT[i], b = LUT[Math.min(LUT.length - 1, i + 1)];
+  return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+}
+/* Kamel walks from the start sign to the tractor, hops in, then drives.
+   While he walks the page stays put: scrolling at the top moves Kamel instead. */
+let kProg = 0, kTarget = 0, kRAF = 0;
+const K_RANGE = 650; // how much scrolling it takes to walk over and climb in
+function kNudge(px){ kTarget = Math.max(0, Math.min(1, kTarget + px / K_RANGE)); if (!kRAF) kRAF = requestAnimationFrame(kStep); }
+function kStep(){ kRAF = 0; const d = kTarget - kProg; kProg = Math.abs(d) < .003 ? kTarget : kProg + d * .14; onScroll(); if (kProg !== kTarget) kRAF = requestAnimationFrame(kStep); else onScroll(); }
+const kAtTop = () => scrollY <= 2;
+const kWants = dir => dir > 0 ? kTarget < 1 : kTarget > 0;
+addEventListener('wheel', e => {
+  if (!kAtTop() || e.ctrlKey) return;
+  const dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+  if (dy && kWants(Math.sign(dy))) { e.preventDefault(); kNudge(dy); }
+}, { passive: false });
+let kTouchY = null;
+addEventListener('touchstart', e => { kTouchY = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchmove', e => {
+  if (kTouchY === null || !kAtTop()) return;
+  const y = e.touches[0].clientY, dy = (kTouchY - y) * 2.2; kTouchY = y;
+  if (dy && kWants(Math.sign(dy))) { e.preventDefault(); kNudge(dy); }
+}, { passive: false });
+addEventListener('keydown', e => {
+  if (!kAtTop() || e.target.closest && e.target.closest('input,textarea,button,dialog,canvas,[role=button]')) return;
+  const k = e.key, dir = ['ArrowDown','PageDown',' ','Spacebar'].includes(k) ? 1 : ['ArrowUp','PageUp'].includes(k) ? -1 : 0;
+  if (dir && kWants(dir)) { e.preventDefault(); kNudge(dir * (k.startsWith('Page') || k === ' ' ? 400 : 160)); }
+});
+// jumping down the page some other way (start sign, stop bar, scrollbar): Kamel is already aboard
+addEventListener('scroll', () => { if (!kAtTop() && kProg < 1) { kProg = kTarget = 1; } }, { passive: true });
+const kamel = document.getElementById('kamel'); let kWalkT;
+function kamelUpdate(){
+  if (usOn || usBusy || endOn) return true;
+  const w = tractor.offsetWidth, p = ptAt(0), kh = w * .8, kw = kh * 60 / 110;
+  const t = kProg;
+  const W = map.clientWidth;
+  const startX = Math.min(W - kw, p.x + Math.max(220, W * .3)), endX = p.x + w * .55, cabX = p.x + w * .3;
+  const ground = p.y + w * .02;
+  let x, y = ground, sc = 1, op = 1;
+  if (t < .8) x = startX + (endX - startX) * (t / .8);
+  else { const u = (t - .8) / .2; x = endX + (cabX - endX) * u; y = ground - u * w * .42 - Math.sin(u * Math.PI) * w * .22; sc = 1 - .45 * u; op = u > .75 ? 1 - (u - .75) / .25 : 1; }
+  kamel.style.width = kw + 'px';
+  kamel.style.transform = `translate(${x - kw / 2}px, ${y - kh}px) scale(${sc})`;
+  kamel.style.opacity = op;
+  kamel.style.visibility = t >= 1 ? 'hidden' : 'visible';
+  kamel.classList.toggle('idle', t === 0);
+  kamel.classList.toggle('walking', t > 0 && t < .8 && kProg !== kTarget);
+  tractor.classList.toggle('driving', t >= 1);
+  return t >= 1;
+}
+function onScroll(){
+  if (!LUT.length) return;
+  const mTop = map.getBoundingClientRect().top;
+  const target = innerHeight * .58 - mTop;
+  let lo = 0, hi = LUT.length - 1;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (LUT[mid].y < target) lo = mid + 1; else hi = mid; }
+  targetS = kamelUpdate() ? Math.max(0, Math.min(L, LUT[lo].s)) : 0;
+  usPlan();
+  if (curS < 0 || calm.matches) curS = targetS;
+  // hero parallax
+  const y = scrollY;
+  if (y < innerHeight * 1.2) document.querySelectorAll('.hero .layer').forEach(g => g.style.transform = `translateY(${y * g.dataset.speed}px)`);
+  if (!ticking) { ticking = true; lastT = performance.now(); requestAnimationFrame(drive); }
+}
+const TALK = {
+  stop1: "Off Exit 87, almost there!", stop2: "That truck's just a decoration!", stop3: "Try feeding the animals!",
+  stop4: "Hey Mishel! 👋", stop5: "Yo Gurkamal! 👍", stop6: "Lots to think about…",
+  stop7: "Let me hop out!", stop8: ["Roll the videos! 🎬", "Don't leave yet! There's a game for you below 👇"]
+};
+const tBubble = tractor.querySelector('.tbubble'); let tLast = -1, tHide, tWait;
+const FRIEND = { stop4: ["#stop4 .stroller", "Hey Kamel! I'm carrying pumpkins! 🎃"], stop5: ["#stop5 .stand", "Hey Kamel! I'm checking out the cider!"] };
+function friendSay(id){
+  const host = document.querySelector(FRIEND[id][0]); if (!host) return;
+  let b = host.querySelector('.fsay'); if (!b) { b = document.createElement('span'); b.className = 'fsay'; host.appendChild(b); }
+  b.textContent = FRIEND[id][1]; b.classList.add('show'); host.classList.add('hold');
+  clearTimeout(b._t); b._t = setTimeout(() => { b.classList.remove('show'); host.classList.remove('hold'); }, 4200);
+}
+function tClamp(){ // keep the bubble on screen as the tractor moves
+  const tr = tractor.getBoundingClientRect(), bw = tBubble.offsetWidth, cx = tr.left + tr.width / 2;
+  const left = Math.max(8, Math.min(document.documentElement.clientWidth - 8 - bw, cx - bw / 2));
+  tBubble.style.setProperty('--bx', (left - cx) + 'px');
+}
+function kamelTalk(i, s, p){
+  let line = null;
+  if (i > tLast && i >= 0 && kProg >= 1) line = TALK[pinLens[i].el.closest('.stop').id];
+  tLast = i;
+  if (tBubble.classList.contains('show')) tClamp();
+  if (!line || performance.now() < warnUntil) return;
+  const id = pinLens[i].el.closest('.stop').id;
+  const lines = [].concat(line);
+  const say = (k = 0) => { tBubble.textContent = lines[k]; tBubble.classList.remove('show'); void tBubble.offsetWidth; tBubble.classList.add('show'); tClamp(); clearTimeout(tHide);
+    tHide = setTimeout(() => k + 1 < lines.length ? say(k + 1) : tBubble.classList.remove('show'), k + 1 < lines.length ? 2600 : 3400); };
+  say();
+  const slow = Math.abs(targetS - curS) < 300; // don't pause while racing past stops after a big jump
+  if (FRIEND[id]) { clearTimeout(tWait); tWait = setTimeout(() => friendSay(id), 1300); if (slow) holdScroll(2600, false); }
+  else if (slow) holdScroll(1200, false);
+}
+function drive(now){
+  const dt = Math.min(64, now - lastT) / 1000; lastT = now;
+  // ease toward the scroll position (frame-rate independent), with a top speed so long jumps glide
+  // glide with gentle speed-up and slow-down (no overshoot)
+  const diff = targetS - curS;
+  const wantV = Math.max(-5000, Math.min(5000, diff * 4.5));
+  curV += (wantV - curV) * (1 - Math.exp(-dt * 9));
+  const next = curS + curV * dt;
+  if (Math.abs(diff) < .6 || Math.sign(targetS - next) !== Math.sign(diff)) { curS = targetS; curV = 0; } else curS = next;
+  const s = curS;
+  const p = ptAt(s), back = ptAt(s - 14), ahead = ptAt(s + 14);
+  const dx = ahead.x - back.x, dy = ahead.y - back.y;
+  if (dx < -2) curDir = -1; else if (dx > 2) curDir = 1;
+  // gentle tilt on slopes only; stay level on the straight-down stretches
+  const want = Math.abs(dy) > Math.abs(dx) * 2.5 ? 0 : Math.max(-9, Math.min(9, Math.atan2(dy, Math.abs(dx) + 8) * 180 / Math.PI * .35));
+  curTilt += (want - curTilt) * (1 - Math.exp(-dt * 10));
+  const w = tractor.offsetWidth;
+  tractor.style.transform = `translate(${p.x - w/2}px, ${p.y - w*.72}px) rotate(${curDir < 0 ? -curTilt : curTilt}deg)`;
+  flip.style.transform = curDir < 0 ? 'scaleX(-1)' : 'none';
+  wheels.forEach((wh, i) => wh.style.transform = `rotate(${s * (i ? 4 : 2.4)}deg)`);
+  pTrail.style.strokeDashoffset = pBase.style.strokeDashoffset = L - s;
+  pinLens.forEach(({ el, s: ps }) => el.classList.toggle('visited', s >= ps - 4));
+  const cur = pinLens.filter(x => s >= x.s - 4).pop();
+  kamelTalk(cur ? pinLens.indexOf(cur) : -1, s, p);
+  document.querySelectorAll('.rail a').forEach(a => a.classList.toggle('on', !!cur && a.getAttribute('href') === '#' + cur.el.closest('.stop').id));
+  usTick(); endTick();
+  if (curS !== targetS) requestAnimationFrame(drive); else ticking = false;
+}
+addEventListener('scroll', onScroll, { passive: true });
+/* ===== Too fast! Kamel tells you to slow down when you race through the map ===== */
+const SLOW_LINES = ["Slow down! You're missing a lot 😅", "Whoa, easy! Too fast! 💨", "Hey! Slow down and read the stops!", "My tractor can't go that fast! 😵"];
+let warnUntil = 0, warnNext = 0, warnK = 0, lastInput = 0, spY = scrollY, spT = performance.now(), speed = 0;
+['wheel', 'touchmove', 'keydown'].forEach(t => addEventListener(t, () => { lastInput = performance.now(); }, { passive: true }));
+addEventListener('scroll', () => {
+  const now = performance.now(), dt = now - spT;
+  if (dt < 16) return;
+  const v = Math.abs(scrollY - spY) / dt * 1000; spY = scrollY; spT = now;
+  speed += (Math.min(v, 12000) - speed) * Math.min(1, dt / 180); // smoothed px per second
+  if (speed < 1200 || now - lastInput > 400 || now < warnNext) return;       // only real, fast scrolling
+  if (kProg < 1 || usOn || usBusy || endOn) return;                            // only while he's driving
+  tBubble.textContent = SLOW_LINES[warnK++ % SLOW_LINES.length];
+  tBubble.classList.remove('show'); void tBubble.offsetWidth; tBubble.classList.add('show'); tClamp();
+  clearTimeout(tHide); clearTimeout(tWait); tHide = setTimeout(() => tBubble.classList.remove('show'), 2800);
+  warnUntil = now + 2800; warnNext = now + 6000;
+}, { passive: true });
+/* ===== Stop 7: Kamel hops out and meets Mishel and Gurkamal by their pins ===== */
+let usOn = false, usBusy = false, usWant = false, usDone = false, usTimer;
+const sayDelay = ["0s", "0s", "0s"];
+let usSays = [];
+function slotSay(i, txt, ms){
+  usSays.push(setTimeout(() => {
+    const b = slots[i].querySelector('.say');
+    if (!txt) { b.classList.remove('on'); return; }
+    b.classList.remove('on'); void b.offsetWidth; b.textContent = txt; b.style.right = '';
+    b.classList.add('on');
+    const r = b.getBoundingClientRect(); if (r.left < 8 && innerWidth > 760) b.style.right = (parseFloat(getComputedStyle(b).right) - (8 - r.left)) + 'px';
+  }, ms));
+}
+function slotQuiet(){ usSays.forEach(clearTimeout); usSays = []; slots.forEach(sl => sl.querySelector('.say').classList.remove('on')); }
+const looks = [null, document.querySelector('#stop4 .stroller svg'), document.querySelector('#stop5 .stand svg')];
+const slots = [...document.querySelectorAll('#people .person')].map((b, i) => {
+  const sl = document.createElement('span'); sl.className = 'buddy-slot'; sl.setAttribute('aria-hidden', 'true');
+  sl.innerHTML = `<span class="say"></span>${looks[i] ? `<span class="who">${looks[i].outerHTML}</span>` : ''}`;
+  b.appendChild(sl); return sl;
+});
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('here')), { threshold: .2 }).observe(document.getElementById('people'));
+let danceT;
+const S7_MORE = 300; // drive this much further past the stop 7 pin before Kamel gets out
+function s7(){ const x = pinLens.find(q => q.el.closest('.stop').id === 'stop7'); return x ? Math.min(x.s + S7_MORE, L - 1) : Infinity; }
+function usPlan(){
+  const r = document.getElementById('stop7').getBoundingClientRect();
+  if (usDone && !usOn && !usBusy && (r.bottom < 0 || r.top > innerHeight || targetS < s7() - 300)) usDone = false;
+  usWant = kProg >= 1 && !usDone && targetS >= s7() - 2 && r.bottom > innerHeight * .45;
+  if (usWant || usOn || usBusy) targetS = s7(); // park at stop 7 while Kamel is out
+}
+function kPlace(x, y, sc){ const kw = 60, kh = kw * 110 / 60; kamel.style.width = kw + 'px'; kamel.style.transform = `translate(${x - kw / 2}px, ${y - kh}px) scale(${sc})`; }
+function cabPoint(){ const mr = map.getBoundingClientRect(), tr = tractor.getBoundingClientRect(); return { x: tr.left - mr.left + tr.width / 2, y: tr.top - mr.top + tr.height * .75 }; }
+function slotPoint(){ const mr = map.getBoundingClientRect(), sr = slots[0].getBoundingClientRect(); return { x: sr.left - mr.left + sr.width / 2, y: sr.bottom - mr.top }; }
+function usTick(){
+  if (usWant && !usOn && !usBusy && Math.abs(curS - s7()) < 20) usEnter();
+  else if (!usWant && usOn && !usBusy) usLeave();
+}
+function usEnter(){
+  usOn = usBusy = true; clearTimeout(usTimer);
+  const a = cabPoint(), b = slotPoint(), dur = calm.matches ? 0 : 1800;
+  tractor.classList.remove('driving');
+  kamel.classList.remove('idle'); kamel.style.transition = 'none'; kamel.style.opacity = 1; kamel.style.visibility = 'visible';
+  kPlace(a.x, a.y, .6);
+  kamel.classList.toggle('faceR', b.x > a.x); kamel.classList.add('walking');
+  requestAnimationFrame(() => requestAnimationFrame(() => { kamel.style.transition = `transform ${dur}ms ease-in-out`; kPlace(b.x, b.y, 1); }));
+  const ppl = document.getElementById('people');
+  ppl.classList.add('here', 'met');
+  slotQuiet();
+  slotSay(1, "Hey Kamel!", 300); slotSay(2, "Hey Kamel! 👋", 800);
+  slotSay(0, "That's me! 😄", dur + 200); slotSay(1, "That's me!", dur + 900); slotSay(2, "That's me! 👍", dur + 1600);
+  holdScroll(5000); // everyone hangs out for 5 seconds
+  clearTimeout(danceT); danceT = setTimeout(() => { if (usOn) { ppl.classList.add('dance'); kamel.classList.add('dance'); } }, dur + 2000);
+  usTimer = setTimeout(() => { kamel.classList.remove('walking'); usBusy = false; usTick(); }, dur + 50);
+}
+function usLeave(){
+  usOn = false; usBusy = true; clearTimeout(usTimer);
+  const ppl = document.getElementById('people');
+  clearTimeout(danceT); ppl.classList.remove('met', 'dance'); kamel.classList.remove('dance');
+  slotQuiet();
+  slotSay(1, "Bye Kamel! 👋", 0); slotSay(2, "See you, Kamel!", 250); slotSay(1, "", 2800); slotSay(2, "", 2800);
+  const a = slotPoint(), b = cabPoint(), dur = calm.matches ? 0 : 1200;
+  holdScroll(dur + 300); // walk back to the tractor before the page moves on
+  kamel.classList.toggle('faceR', b.x > a.x); kamel.classList.add('walking');
+  kamel.style.transition = `transform ${dur}ms ease-in-out`; kPlace(b.x, b.y, .6);
+  usTimer = setTimeout(() => {
+    kamel.style.transition = 'none'; kamel.style.visibility = 'hidden'; kamel.classList.remove('walking', 'faceR');
+    tractor.classList.add('driving'); usBusy = false; onScroll();
+  }, dur + 50);
+}
+
+/* ===== End of the route: Kamel hops out, points to the game, walks home ===== */
+let endOn = false, endTimers = [];
+const kBubble = kamel.querySelector('.kbubble'), HELLO = kBubble.textContent, door = document.getElementById('homeDoor');
+function doorPoint(){ const mr = map.getBoundingClientRect(), h = document.querySelector('.night-hills').getBoundingClientRect(); return { x: h.left - mr.left + h.width * 1129 / 1440, y: h.top - mr.top + h.height * 122 / 140 }; }
+function endTick(){
+  const want = kProg >= 1 && !usOn && !usBusy && targetS >= L - 6;
+  if (want && !endOn && Math.abs(curS - L) < 8) endEnter();
+  else if (!want && endOn) endLeave();
+}
+function endEnter(){
+  endOn = true; endTimers.forEach(clearTimeout); endTimers = [];
+  const q = calm.matches ? 0 : 1, a = cabPoint(), d = doorPoint();
+  const mr = map.getBoundingClientRect(), tr = tractor.getBoundingClientRect();
+  const stand = { x: a.x + (d.x > a.x ? 1 : -1) * tr.width * .7, y: tr.bottom - mr.top - 6 };
+  tractor.classList.remove('driving'); tBubble.classList.remove('show');
+  kamel.classList.remove('idle', 'dance'); kamel.style.transition = 'none'; kamel.style.opacity = 1; kamel.style.visibility = 'visible';
+  kPlace(a.x, a.y, .6); kamel.classList.toggle('faceR', d.x > a.x); kamel.classList.add('walking');
+  requestAnimationFrame(() => requestAnimationFrame(() => { kamel.style.transition = `transform ${900 * q}ms ease-out`; kPlace(stand.x, stand.y, 1); }));
+  endTimers.push(setTimeout(() => { kamel.classList.remove('walking'); kBubble.textContent = 'Try the game below if you want! 👇'; kamel.classList.add('talk'); }, 950 * q));
+  endTimers.push(setTimeout(() => {
+    kamel.classList.remove('talk'); kamel.classList.add('walking');
+    kamel.style.transition = `transform ${2000 * q}ms ease-in-out, opacity ${400 * q}ms ${1700 * q}ms`;
+    kPlace(d.x, d.y, .45); kamel.style.opacity = 0;
+  }, 3800 * q));
+  endTimers.push(setTimeout(() => { kamel.classList.remove('walking'); door.classList.add('lit'); }, 5800 * q));
+}
+function endLeave(){
+  endOn = false; endTimers.forEach(clearTimeout); endTimers = [];
+  kamel.style.transition = 'none'; kamel.style.visibility = 'hidden'; kamel.style.opacity = 1;
+  kamel.classList.remove('walking', 'talk', 'faceR'); kBubble.textContent = HELLO; door.classList.remove('lit');
+  tractor.classList.add('driving'); onScroll();
+}
+
+/* ===== Short scroll pause so a comment can be read ===== */
+let holdUntil = 0, softUntil = 0, holdFreeze = () => {};
+// hard hold: the page stays still (stop 7). soft hold: the wheel just slows down so a comment can be read.
+function holdScroll(ms, hard = true){ const t = performance.now() + ms; if (hard) { holdUntil = Math.max(holdUntil, t); holdFreeze(); } else softUntil = Math.max(softUntil, t); }
+const holding = () => performance.now() < holdUntil;
+// while anyone on the map is talking, scrolling gets heavier so the comment gets noticed
+const talking = () => tBubble.classList.contains('show') || !!document.querySelector('.fsay.show');
+const braking = () => performance.now() < softUntil || talking();
+const BRAKE = .3; // how much of each scroll gets through while braking
+const SCROLL_KEYS = ['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'];
+const typingIn = e => e.target.closest && e.target.closest('input,textarea,button,dialog,canvas');
+// at stop 7, once the 5 seconds are up, the next scroll walks Kamel back to the tractor first
+function usGate(e){ if (usOn && !usBusy && !holding()) { e.preventDefault(); usDone = true; usLeave(); return true; } return false; }
+addEventListener('wheel', e => { if (holding()) e.preventDefault(); else usGate(e); }, { passive: false });
+addEventListener('touchmove', e => { if (holding()) e.preventDefault(); else usGate(e); }, { passive: false });
+addEventListener('keydown', e => {
+  if (!SCROLL_KEYS.includes(e.key) || typingIn(e)) return;
+  if (holding()) e.preventDefault(); else usGate(e);
+});
+
+
+/* ===== Smoother mouse-wheel scrolling ===== */
+(() => {
+  if (calm.matches) return;
+  let goal = scrollY, cur = scrollY, run = false, last = 0;
+  holdFreeze = () => { if (run) goal = cur + (goal - cur) * .2; };
+  const maxY = () => document.documentElement.scrollHeight - innerHeight;
+  const innerScroller = el => { for (; el && el !== document.body; el = el.parentElement) { const o = getComputedStyle(el).overflowY; if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight) return true; } return false; };
+  addEventListener('wheel', e => {
+    if (e.defaultPrevented || e.ctrlKey || document.querySelector('dialog[open]') || innerScroller(e.target)) return;
+    let dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
+    if (!dy || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    if (e.deltaMode === 0 && Math.abs(dy) < 40) { // trackpad: it is already smooth
+      if (run) { run = false; goal = cur = scrollY; }
+      if (braking()) { e.preventDefault(); scrollBy({ top: dy * BRAKE, behavior: 'instant' }); }
+      return;
+    }
+    e.preventDefault();
+    if (braking()) dy *= BRAKE;
+    if (!run) { goal = cur = lastSet = scrollY; }
+    goal = Math.max(0, Math.min(maxY(), goal + dy));
+    if (!run) { run = true; last = performance.now(); requestAnimationFrame(step); }
+  }, { passive: false });
+  let lastSet = scrollY;
+  function step(now){
+    if (Math.abs(scrollY - lastSet) > 3 && Math.abs(scrollY - cur) > 3) { run = false; goal = cur = scrollY; return; } // something else scrolled (a link, the stop bar)
+    const dt = Math.min(48, now - last) / 1000; last = now;
+    cur += (goal - cur) * (1 - Math.exp(-dt * 9));
+    if (Math.abs(goal - cur) < .5) cur = goal;
+    scrollTo({ top: cur, behavior: 'instant' }); lastSet = scrollY;
+    if (cur !== goal) requestAnimationFrame(step); else run = false;
+  }
+  addEventListener('scroll', () => { if (!run) goal = cur = scrollY; }, { passive: true });
+})();
+
+addEventListener('resize', () => requestAnimationFrame(buildRoute));
+new ResizeObserver(() => requestAnimationFrame(buildRoute)).observe(map);
+addEventListener('load', buildRoute);
+buildRoute();
+
+/* ===== Bonus game: apple catch ===== */
+(()=>{
+  const cv=document.getElementById('gCanvas'); if(!cv) return;
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height, GROUND=H-46;
+  const $=id=>document.getElementById(id);
+  const over=$('gOver'), startBtn=$('gStart');
+  let best=0; try{best=+localStorage.getItem('tavesAppleBest')||0}catch(e){}
+  $('gBest').textContent=best;
+  let items=[], basket={x:W/2,w:110}, score=0, time=30, playing=false, last=0, spawnT=0, keys={}, pops=[];
+  function tree(x,s){ctx.fillStyle='#6b4a2b';ctx.fillRect(x-7*s,GROUND-70*s,14*s,70*s);ctx.fillStyle='#4f9a35';[[0,-95,46],[-34,-74,34],[34,-74,34]].forEach(([dx,dy,r])=>{ctx.beginPath();ctx.arc(x+dx*s,GROUND+dy*s,r*s,0,7);ctx.fill()});ctx.fillStyle='#c8352b';[[-20,-100],[18,-88],[-38,-70],[36,-66],[4,-118]].forEach(([dx,dy])=>{ctx.beginPath();ctx.arc(x+dx*s,GROUND+dy*s,5*s,0,7);ctx.fill()})}
+  function scene(){
+    ctx.fillStyle='#8fd3f4';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#b9c6d6';ctx.beginPath();ctx.moveTo(0,GROUND-120);ctx.lineTo(180,GROUND-200);ctx.lineTo(330,GROUND-130);ctx.lineTo(520,GROUND-220);ctx.lineTo(700,GROUND-140);ctx.lineTo(W,GROUND-190);ctx.lineTo(W,GROUND);ctx.lineTo(0,GROUND);ctx.fill();
+    tree(90,1.1);tree(W-110,1.2);tree(W/2+40,.8);
+    ctx.fillStyle='#7cc04b';ctx.fillRect(0,GROUND,W,H-GROUND);
+    ctx.fillStyle='#5e9e37';for(let x=10;x<W;x+=46){ctx.fillRect(x,GROUND+12+(x%3)*8,3,9);ctx.fillRect(x+6,GROUND+10+(x%3)*8,3,11)}
+  }
+  function apple(x,y,r,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.fillStyle='#c8352b';ctx.beginPath();ctx.arc(-r*.35,0,r*.75,0,7);ctx.arc(r*.35,0,r*.75,0,7);ctx.fill();ctx.fillStyle='rgba(255,255,255,.35)';ctx.beginPath();ctx.arc(-r*.45,-r*.3,r*.2,0,7);ctx.fill();ctx.fillStyle='#5c3816';ctx.fillRect(-2,-r-6,4,9);ctx.fillStyle='#4f9a35';ctx.beginPath();ctx.ellipse(7,-r-2,8,4,-.5,0,7);ctx.fill();ctx.restore()}
+  function pumpkin(x,y,r,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.fillStyle='#f08a24';[-.55,0,.55].forEach(o=>{ctx.beginPath();ctx.ellipse(o*r,0,r*.55,r*.8,0,0,7);ctx.fill()});ctx.strokeStyle='#c96a12';ctx.lineWidth=2;[-.28,.28].forEach(o=>{ctx.beginPath();ctx.moveTo(o*r,-r*.7);ctx.lineTo(o*r,r*.7);ctx.stroke()});ctx.fillStyle='#4f7a2a';ctx.fillRect(-3,-r-8,6,11);ctx.restore()}
+  function worm(x,y,r,rot){ctx.save();ctx.translate(x,y);ctx.rotate(Math.sin(rot*3)*.3);ctx.fillStyle='#e58bb0';for(let i=0;i<4;i++){ctx.beginPath();ctx.arc(-r+i*r*.62,Math.sin(rot*6+i)*3,r*.42,0,7);ctx.fill()}ctx.fillStyle='#3b2a1a';ctx.beginPath();ctx.arc(r*.95,-3,2.4,0,7);ctx.fill();ctx.restore()}
+  function drawBasket(){const x=basket.x,w=basket.w,y=GROUND-6;ctx.fillStyle='#82501f';ctx.beginPath();ctx.moveTo(x-w/2,y-44);ctx.lineTo(x+w/2,y-44);ctx.lineTo(x+w/2-12,y);ctx.lineTo(x-w/2+12,y);ctx.fill();ctx.strokeStyle='#5c3816';ctx.lineWidth=3;for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(x-w/2+3*i,y-44+i*11);ctx.lineTo(x+w/2-3*i,y-44+i*11);ctx.stroke()}ctx.fillStyle='#5c3816';ctx.fillRect(x-w/2-4,y-50,w+8,9)}
+  function draw(){scene();items.forEach(it=>(it.k==='a'?apple:it.k==='p'?pumpkin:worm)(it.x,it.y,it.r,it.rot));drawBasket();
+    pops.forEach(p=>{ctx.globalAlpha=Math.max(0,p.t);ctx.font='bold 26px "Bagel Fat One",sans-serif';ctx.textAlign='center';ctx.fillStyle=p.c;ctx.fillText(p.s,p.x,p.y);ctx.globalAlpha=1})}
+  function spawn(){const r=Math.random(), k=r<.12?'p':r<.27?'w':'a';items.push({k,x:30+Math.random()*(W-60),y:-30,r:k==='p'?24:k==='w'?13:19,v:150+Math.random()*120+(30-time)*7,rot:0,spin:(Math.random()-.5)*3})}
+  function tick(t){if(!playing)return;const dt=Math.min(.05,(t-last)/1000);last=t;
+    time-=dt;spawnT-=dt;if(spawnT<=0){spawn();spawnT=Math.max(.32,.8-(30-time)*.015)}
+    if(keys.ArrowLeft)basket.x-=520*dt;if(keys.ArrowRight)basket.x+=520*dt;basket.x=Math.max(basket.w/2,Math.min(W-basket.w/2,basket.x));
+    items.forEach(it=>{it.y+=it.v*dt;it.rot+=it.spin*dt});
+    items=items.filter(it=>{const top=GROUND-56;if(it.y>top&&it.y<top+30&&Math.abs(it.x-basket.x)<basket.w/2){const pts=it.k==='a'?1:it.k==='p'?3:-2;score=Math.max(0,score+pts);pops.push({x:it.x,y:top-10,t:1,s:(pts>0?'+':'')+pts,c:pts>0?'#fff4d6':'#ff8fb5'});$('gScore').textContent=score;return false}return it.y<H+30});
+    pops.forEach(p=>{p.y-=40*dt;p.t-=dt*1.4});pops=pops.filter(p=>p.t>0);
+    $('gTime').textContent=Math.max(0,Math.ceil(time));
+    draw(); if(time<=0) return end(); requestAnimationFrame(tick)}
+  function start(){score=0;time=30;items=[];pops=[];spawnT=0;$('gScore').textContent=0;over.hidden=true;playing=true;last=performance.now();cv.focus({preventScroll:true});requestAnimationFrame(tick)}
+  function end(){playing=false;const nb=score>best;if(nb){best=score;try{localStorage.setItem('tavesAppleBest',best)}catch(e){}$('gBest').textContent=best}
+    $('gTitle').textContent=nb?`New best: ${score}!`:`You picked ${score} points`;
+    $('gMsg').textContent=score>=40?'Farm-hand level picking. The orchard is proud of you.':score>=20?'Nice basket! Try again for a pumpkin streak.':'The apples got away this time. Have another go!';
+    startBtn.textContent='Play again';over.hidden=false;startBtn.focus({preventScroll:true})}
+  function moveTo(cx){const r=cv.getBoundingClientRect();basket.x=(cx-r.left)/r.width*W}
+  cv.addEventListener('pointermove',e=>{if(playing)moveTo(e.clientX)});
+  cv.addEventListener('pointerdown',e=>{if(playing)moveTo(e.clientX)});
+  cv.tabIndex=0;
+  addEventListener('keydown',e=>{if(playing&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){keys[e.key]=true;e.preventDefault()}});
+  addEventListener('keyup',e=>{keys[e.key]=false});
+  startBtn.addEventListener('click',start);
+  draw();
+})();
+</script>
+<!-- ===== FEED THE ANIMALS (try-out). To remove it, delete everything from here to "END FEED THE ANIMALS". ===== -->
+<script>
+(() => {
+  const pen = document.querySelector('#stop3 .pen'); if (!pen) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = document.createElement('style');
+  css.textContent = `
+  .feedbar{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin:-14px auto 30px;text-align:center}
+  .feedbar .bucket{font-size:2.4rem;line-height:1;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25));animation:feedWiggle 2.6s ease-in-out infinite}
+  .feedbar p{font-family:var(--hand);font-size:1.45rem;color:var(--soil);line-height:1.3}
+  .feedbar .count{background:var(--paper);color:var(--soil);font-weight:800;border-radius:99px;padding:4px 16px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+  .feedbar .count b{font-family:var(--display);font-weight:400;color:var(--barn);font-size:1.2rem}
+  .pen.feedable .walker{cursor:pointer;pointer-events:auto}
+  .pen.feedable .walker::before{content:"";position:absolute;inset:-16px -10px}
+  .pen.feedable .walker:hover,.pen.feedable .walker:hover .face,.pen.feedable .walker:focus-visible,.pen.feedable .walker:focus-visible .face,.walker.eating,.walker.eating .face{animation-play-state:paused}
+  .pen.feedable .walker svg{transition:transform .2s ease,filter .2s ease}
+  .pen.feedable .walker:hover svg{transform:translateY(-5px) scale(1.06);filter:drop-shadow(0 4px 0 rgba(255,255,255,.7))}
+  .pen.feedable .walker:focus-visible{outline:3px dashed var(--paper);outline-offset:4px;border-radius:12px}
+  .walker.munch svg{animation:feedHop .38s ease-in-out 3}
+  .walker.full::after{content:"";position:absolute;left:50%;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px var(--paper)}
+  .feed-fly,.feed-pop{position:fixed;z-index:60;pointer-events:none;font-size:1.9rem;line-height:1}
+  .feed-yum{position:fixed;z-index:61;pointer-events:none;font-family:var(--display);color:var(--barn);background:var(--paper);border-radius:99px;padding:2px 12px 4px;font-size:1.1rem;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+  .feed-done{font-family:var(--display);color:var(--paper);background:var(--barn);border-radius:99px;padding:4px 18px 6px;font-size:1.15rem;box-shadow:0 6px 14px rgba(0,0,0,.25);animation:feedPopIn .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes feedHop{50%{transform:translateY(-14px)}}
+  @keyframes feedWiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}95%{transform:rotate(-6deg)}}
+  @keyframes feedPopIn{from{transform:scale(.3);opacity:0}}
+  @media (prefers-reduced-motion:reduce){.feedbar .bucket,.walker.munch svg{animation:none}}`;
+  document.head.appendChild(css);
+
+  const SNACK = { rabbit:'🥕', horse:'🍎', llama:'🌾', goat:'🌾', sheep:'🌾', pig:'🍎', turkey:'🌽', duck:'🌽' };
+  const NAMES = { rabbit:'rabbit', horse:'mini horse', llama:'llama', goat:'goat', sheep:'sheep', pig:'pig', turkey:'turkey', duck:'duck' };
+  const walkers = [...pen.querySelectorAll('.walker')];
+  const fed = new Set();
+
+  const bar = document.createElement('div');
+  bar.className = 'feedbar';
+  bar.innerHTML = `<span class="bucket" aria-hidden="true">🪣</span><p>Click an animal in the pen to feed it!</p><span class="count" aria-live="polite">Fed <b>0</b> of ${walkers.length}</span>`;
+  pen.after(bar);
+  const bucket = bar.querySelector('.bucket'), countB = bar.querySelector('.count b');
+
+  pen.removeAttribute('aria-hidden');
+  pen.classList.add('feedable');
+  walkers.forEach(w => {
+    const kind = w.dataset.animal;
+    w.setAttribute('role', 'button'); w.tabIndex = 0;
+    w.setAttribute('aria-label', 'Feed the ' + (NAMES[kind] || kind));
+    w.addEventListener('click', () => feed(w));
+    w.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); feed(w); } });
+  });
+
+  function at(el, cls, text, x, y){ const s = document.createElement('span'); s.className = cls; s.textContent = text; s.style.left = x + 'px'; s.style.top = y + 'px'; document.body.appendChild(s); return s; }
+
+  function feed(w){
+    if (w.classList.contains('eating')) return;
+    w.classList.add('eating');
+    const kind = w.dataset.animal, snack = SNACK[kind] || '🌾';
+    const a = bucket.getBoundingClientRect(), b = w.getBoundingClientRect();
+    const tx = b.left + b.width / 2 - 14, ty = b.top + b.height * .3;
+    const arrive = () => {
+      w.classList.add('munch');
+      const yum = at(w, 'feed-yum', 'Yum!', b.left + b.width / 2 - 28, b.top - 34);
+      const hearts = [0,1,2].map(i => at(w, 'feed-pop', '❤️', b.left + b.width * (.25 + i * .25) - 12, b.top));
+      if (!calm) { hearts.forEach((h, i) => h.animate([{ transform:'translateY(0) scale(.4)', opacity:1 }, { transform:`translate(${(i-1)*18}px,-70px) scale(1)`, opacity:0 }], { duration:1100, delay:i*120, easing:'ease-out', fill:'forwards' }));
+        yum.animate([{ transform:'scale(.4)', opacity:0 }, { transform:'scale(1)', opacity:1, offset:.2 }, { opacity:1, offset:.8 }, { opacity:0 }], { duration:1300, fill:'forwards' }); }
+      setTimeout(() => { yum.remove(); hearts.forEach(h => h.remove()); w.classList.remove('munch', 'eating'); }, 1300);
+      fed.add(w); w.classList.add('full'); countB.textContent = fed.size;
+      if (fed.size === walkers.length && !bar.querySelector('.feed-done')) {
+        const done = document.createElement('span'); done.className = 'feed-done'; done.textContent = 'Everyone is full! Nice job, farmhand.'; bar.appendChild(done);
+      }
+    };
+    if (calm) return arrive();
+    const fly = at(w, 'feed-fly', snack, a.left, a.top);
+    const dx = tx - a.left, dy = ty - a.top;
+    fly.animate([
+      { transform:'translate(0,0) rotate(0) scale(1)' },
+      { transform:`translate(${dx/2}px,${Math.min(dy,0)/2 - 80}px) rotate(160deg) scale(1.15)`, offset:.5 },
+      { transform:`translate(${dx}px,${dy}px) rotate(400deg) scale(.6)` }
+    ], { duration:520, easing:'cubic-bezier(.25,.6,.35,1)' }).onfinish = () => { fly.remove(); arrive(); };
+  }
+})();
+</script>
+<!-- ===== END FEED THE ANIMALS ===== -->
+</body>
+</html>
