@@ -550,6 +550,7 @@ dialog::backdrop{background:rgba(30,45,15,.72);backdrop-filter:blur(3px)}
 .overlay button{font:inherit;font-weight:800;font-size:1.1rem;margin-top:8px;background:var(--barn);color:#fff;border:0;border-radius:99px;padding:10px 26px;cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.3);transition:transform .2s}
 .overlay button:hover{transform:translateY(-2px) rotate(-1.5deg)}
 .overlay button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.zzz,.zzz *,.zzz *::before,.zzz *::after{animation-play-state:paused!important}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rise{opacity:1;transform:none}
@@ -1342,7 +1343,7 @@ function kamelTalk(i, s, p){
   say();
   const slow = Math.abs(targetS - curS) < 300; // don't pause while racing past stops after a big jump
   if (FRIEND[id]) { clearTimeout(tWait); tWait = setTimeout(() => friendSay(id), 1300); if (slow) holdScroll(2600, false); }
-  else if (slow) holdScroll(1200, false);
+  else if (slow) holdScroll(1500, false);
 }
 function drive(now){
   const dt = Math.min(64, now - lastT) / 1000; lastT = now;
@@ -1498,9 +1499,8 @@ let holdUntil = 0, softUntil = 0, holdFreeze = () => {};
 function holdScroll(ms, hard = true){ const t = performance.now() + ms; if (hard) { holdUntil = Math.max(holdUntil, t); holdFreeze(); } else softUntil = Math.max(softUntil, t); }
 const holding = () => performance.now() < holdUntil;
 // while anyone on the map is talking, scrolling gets heavier so the comment gets noticed
-const talking = () => tBubble.classList.contains('show') || !!document.querySelector('.fsay.show');
-const braking = () => performance.now() < softUntil || talking();
-const BRAKE = .3; // how much of each scroll gets through while braking
+const braking = () => performance.now() < softUntil;
+const BRAKE = .5; // how much of each scroll gets through while braking
 const SCROLL_KEYS = ['ArrowDown','ArrowUp','PageDown','PageUp',' ','Home','End'];
 const typingIn = e => e.target.closest && e.target.closest('input,textarea,button,dialog,canvas');
 // at stop 7, once the 5 seconds are up, the next scroll walks Kamel back to the tractor first
@@ -1524,11 +1524,7 @@ addEventListener('keydown', e => {
     if (e.defaultPrevented || e.ctrlKey || document.querySelector('dialog[open]') || innerScroller(e.target)) return;
     let dy = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1);
     if (!dy || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    if (e.deltaMode === 0 && Math.abs(dy) < 40) { // trackpad: it is already smooth
-      if (run) { run = false; goal = cur = scrollY; }
-      if (braking()) { e.preventDefault(); scrollBy({ top: dy * BRAKE, behavior: 'instant' }); }
-      return;
-    }
+    if (e.deltaMode === 0 && Math.abs(dy) < 40) { if (run) { run = false; goal = cur = scrollY; } return; } // trackpad: leave its own smooth scrolling alone
     e.preventDefault();
     if (braking()) dy *= BRAKE;
     if (!run) { goal = cur = lastSet = scrollY; }
@@ -1539,7 +1535,7 @@ addEventListener('keydown', e => {
   function step(now){
     if (Math.abs(scrollY - lastSet) > 3 && Math.abs(scrollY - cur) > 3) { run = false; goal = cur = scrollY; return; } // something else scrolled (a link, the stop bar)
     const dt = Math.min(48, now - last) / 1000; last = now;
-    cur += (goal - cur) * (1 - Math.exp(-dt * 9));
+    cur += (goal - cur) * (1 - Math.exp(-dt * 13));
     if (Math.abs(goal - cur) < .5) cur = goal;
     scrollTo({ top: cur, behavior: 'instant' }); lastSet = scrollY;
     if (cur !== goal) requestAnimationFrame(step); else run = false;
@@ -1547,6 +1543,11 @@ addEventListener('keydown', e => {
   addEventListener('scroll', () => { if (!run) goal = cur = scrollY; }, { passive: true });
 })();
 
+/* ===== Only animate what is on screen (keeps scrolling smooth, especially on tablets) ===== */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('zzz', !e.isIntersecting)), { rootMargin: '150px 0px' });
+  document.querySelectorAll('.hero, .stop, footer, .night-hills').forEach(el => io.observe(el));
+}
 addEventListener('resize', () => requestAnimationFrame(buildRoute));
 new ResizeObserver(() => requestAnimationFrame(buildRoute)).observe(map);
 addEventListener('load', buildRoute);
