@@ -65,6 +65,28 @@ a{color:inherit;text-underline-offset:4px}
 .rail a .tip{position:absolute;bottom:48px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--soil);color:var(--paper);font-style:normal;font-size:.85rem;padding:3px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
 .rail a:hover .tip,.rail a:focus-visible .tip{opacity:1}
 @media (max-width:900px){.rail{display:none}}
+/* ride controls: no scrolling needed, just press */
+.ride{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:58;display:flex;flex-direction:row-reverse;align-items:center;gap:12px;pointer-events:none;width:max-content;max-width:96vw}
+.ride[hidden]{display:none}
+.ride .act{pointer-events:auto;font:inherit;font-family:var(--display);font-size:1.35rem;color:#fff;background:var(--barn);border:0;border-radius:99px;padding:10px 26px 13px;box-shadow:inset 0 -5px 0 var(--barn-dk),0 10px 22px rgba(0,0,0,.3);cursor:pointer;white-space:nowrap;animation:actpop .45s cubic-bezier(.2,1.5,.4,1),actbob 1.6s ease-in-out .45s infinite;transition:transform .2s}
+.ride .act.alt{background:var(--wood);box-shadow:inset 0 -5px 0 var(--wood-dk),0 10px 22px rgba(0,0,0,.3);font-size:1.15rem;animation:actpop .45s cubic-bezier(.2,1.5,.4,1)}
+.ride .act[hidden]{display:none}
+.ride .act:hover{transform:scale(1.05) rotate(-1.5deg)}
+.ride .act:focus-visible,.ride .pad button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@keyframes actpop{from{transform:scale(.4);opacity:0}}
+@keyframes actbob{50%{transform:translateY(-4px)}}
+.ride .pad{pointer-events:auto;display:flex;align-items:center;gap:8px;background:var(--wood);padding:7px 14px 7px 8px;border-radius:99px;box-shadow:inset 0 -5px 0 var(--wood-dk),0 10px 22px rgba(0,0,0,.3)}
+.ride .pad button{display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--soil);cursor:pointer;transition:transform .15s}
+.ride .pad button:hover{transform:scale(1.08)}
+.ride .pad button:active{transform:scale(.94)}
+.ride .pad button:disabled{opacity:.45;cursor:default;transform:none}
+.ride .pad svg{width:20px;height:20px;fill:currentColor}
+.ride .pad .pp{width:54px;height:54px;background:var(--barn);color:#fff}
+.ride .pad .pp svg{width:24px;height:24px}
+.ride .pp .i-play{display:none}.ride.paused .pp .i-play{display:block}.ride.paused .pp .i-pause{display:none}
+.ride .spd{color:var(--paper);font-family:var(--display);font-size:1.15rem;min-width:2.4em;text-align:center}
+@media (max-width:900px){.ride{bottom:14px}}
+@media (max-width:640px){.ride{flex-direction:column;gap:8px}.ride .act{font-size:1.1rem;padding:9px 20px 12px}.ride .pad button{width:40px;height:40px}.ride .pad .pp{width:48px;height:48px}}
 
 /* ---------- HERO (drawn landscape) ---------- */
 .hero{position:relative;height:100vh;min-height:640px;max-height:1000px;overflow:hidden;background:linear-gradient(#7fcdf2,#cdeffb 70%)}
@@ -90,12 +112,14 @@ a{color:inherit;text-underline-offset:4px}
 .ribbon h1 span{display:block;font-size:max(.46em,1.25rem);color:var(--paper);text-shadow:none;margin-bottom:4px}
 .hero-sub{margin-top:26px;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:10px}
 .hero-sub span{background:var(--paper);padding:5px 14px;border-radius:99px;font-weight:700;box-shadow:var(--shadow)}
-.start-sign{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:5;text-decoration:none;display:flex;flex-direction:column;align-items:center}
+.start-sign{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:5;text-decoration:none;display:flex;flex-direction:column;align-items:center;border:0;background:none;font:inherit;padding:0;cursor:pointer}
+.start-sign:focus-visible .board{outline:3px solid var(--sun);outline-offset:4px}
+@keyframes nudgeR{50%{transform:translateX(5px)}}
 .board{background:var(--wood);color:var(--paper);font-family:var(--display);font-size:1.5rem;padding:10px 28px 12px;border-radius:10px;box-shadow:inset 0 -6px 0 var(--wood-dk),0 10px 22px rgba(0,0,0,.3);position:relative;transition:transform .25s}
 .board::before{content:"";position:absolute;inset:6px;border:2px dashed rgba(255,244,214,.35);border-radius:6px;pointer-events:none}
 .start-sign:hover .board{transform:rotate(-3deg) scale(1.05)}
 .post{width:12px;height:44px;background:var(--wood-dk);border-radius:0 0 4px 4px}
-.start-sign .arrow{animation:nudge 1.4s ease-in-out infinite;display:inline-block}
+.start-sign .arrow{animation:nudgeR 1.2s ease-in-out infinite;display:inline-block;font-size:.8em}
 /* opening scene animals */
 .hgoat{position:absolute;left:calc(50% + 128px);bottom:calc(7% + 46px);width:88px;z-index:6;pointer-events:none}
 .hgbody{display:block;transform:scaleX(-1)}
@@ -579,6 +603,16 @@ dialog::backdrop{background:rgba(30,45,15,.72);backdrop-filter:blur(3px)}
   <a href="#stop8"><span>8</span><em class="tip">Videos</em></a>
 </nav>
 
+<div class="ride" id="ride" hidden>
+  <button type="button" class="act" id="rideAct" hidden></button>
+  <button type="button" class="act alt" id="rideAct2" hidden></button>
+  <div class="pad" role="group" aria-label="Ride controls">
+    <button type="button" id="rideSlow" aria-label="Slower"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6 3 12l8 6zM21 6l-8 6 8 6z"/></svg></button>
+    <button type="button" class="pp" id="ridePP" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="i-play" d="M8 5v14l11-7z"/></svg></button>
+    <button type="button" id="rideFast" aria-label="Faster"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 6l8 6-8 6zM3 6l8 6-8 6z"/></svg></button>
+    <span class="spd" id="rideSpd" aria-live="polite">1×</span>
+  </div>
+</div>
 <main class="map" id="map">
 <svg id="route" aria-hidden="true"><path class="trail" id="trailBase"/><path class="dots" id="dots"/><path class="trail2" id="trail"/></svg>
 
@@ -604,7 +638,7 @@ dialog::backdrop{background:rgba(30,45,15,.72);backdrop-filter:blur(3px)}
   </div>
 </div>
 <div id="kamel" class="idle" aria-hidden="true">
-  <span class="kbubble">Hi, I'm Kamel! Scroll down and I'll drive.</span>
+  <span class="kbubble">Hi, I'm Kamel! Press start and I'll drive.</span>
   <div class="kbody"><svg viewBox="0 0 60 110">
     <defs><pattern id="kfy" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#c8352b"/><path d="M0 2.5h5M2.5 0v5" stroke="#fff" stroke-width=".9"/></pattern></defs>
     <g class="kbob">
@@ -703,8 +737,8 @@ dialog::backdrop{background:rgba(30,45,15,.72);backdrop-filter:blur(3px)}
     <div class="ribbon"><h1><span>Our Trip to</span>Taves Family Farms</h1></div>
     <div class="hero-sub"><span>Abbotsford, BC</span><span>November 2026</span><span>Kamel, Mishel &amp; Gurkamal</span></div>
   </div>
-  <span class="hgoat" aria-hidden="true"><b class="hsay">👈 Maa-aa! That way!</b><span class="hgbody" id="hgoat"></span></span>
-  <a class="start-sign" href="#stop1"><span class="board">Scroll to start <span class="arrow">↓</span></span><span class="post"></span></a>
+  <span class="hgoat" aria-hidden="true"><b class="hsay">👈 Maa-aa! Press it!</b><span class="hgbody" id="hgoat"></span></span>
+  <button type="button" class="start-sign" id="rideStart"><span class="board">Start the ride <span class="arrow">▶</span></span><span class="post"></span></button>
   <span class="pin route-pt" id="pin0" style="position:absolute;left:12%;bottom:15%;opacity:0" aria-hidden="true"><b></b></span>
 </section>
 
@@ -1341,6 +1375,7 @@ function kamelTalk(i, s, p){
   const say = (k = 0) => { tBubble.textContent = lines[k]; tBubble.classList.remove('show'); void tBubble.offsetWidth; tBubble.classList.add('show'); tClamp(); clearTimeout(tHide);
     tHide = setTimeout(() => k + 1 < lines.length ? say(k + 1) : tBubble.classList.remove('show'), k + 1 < lines.length ? 2600 : 3400); };
   say();
+  if (ride.on) ride.wait = performance.now() + (RIDE_WAIT[id] || 3200) / Math.min(ride.speed, 2);
   const slow = Math.abs(targetS - curS) < 300; // don't pause while racing past stops after a big jump
   if (FRIEND[id]) { clearTimeout(tWait); tWait = setTimeout(() => friendSay(id), 1300); if (slow) holdScroll(2600, false); }
   else if (slow) holdScroll(1500, false);
@@ -1390,6 +1425,10 @@ addEventListener('scroll', () => {
   clearTimeout(tHide); clearTimeout(tWait); tHide = setTimeout(() => tBubble.classList.remove('show'), 2800);
   warnUntil = now + 2800; warnNext = now + 6000;
 }, { passive: true });
+/* ===== The ride: press start, the tractor drives by itself; pause, slower, faster ===== */
+const ride = { on: false, paused: false, hop: false, wait: 0, last: 0, speed: 1, need: '' };
+const SPEEDS = [1, 1.5, 2, 3], RIDE_PX = 170; // starts at normal speed (1×); RIDE_PX = page pixels per second at 1×
+const RIDE_WAIT = { stop1: 3400, stop2: 3400, stop3: 4200, stop4: 4800, stop5: 4800, stop6: 3600, stop7: 0, stop8: 6000 };
 /* ===== Stop 7: Kamel hops out and meets Mishel and Gurkamal by their pins ===== */
 let usOn = false, usBusy = false, usWant = false, usDone = false, usTimer;
 const sayDelay = ["0s", "0s", "0s"];
@@ -1417,7 +1456,7 @@ function s7(){ const x = pinLens.find(q => q.el.closest('.stop').id === 'stop7')
 function usPlan(){
   const r = document.getElementById('stop7').getBoundingClientRect();
   if (usDone && !usOn && !usBusy && (r.bottom < 0 || r.top > innerHeight || targetS < s7() - 300)) usDone = false;
-  usWant = kProg >= 1 && !usDone && targetS >= s7() - 2 && r.bottom > innerHeight * .45;
+  usWant = kProg >= 1 && !usDone && (!ride.on || ride.hop) && targetS >= s7() - 2 && r.bottom > innerHeight * .45;
   if (usWant || usOn || usBusy) targetS = s7(); // park at stop 7 while Kamel is out
 }
 function kPlace(x, y, sc){ const kw = 60, kh = kw * 110 / 60; kamel.style.width = kw + 'px'; kamel.style.transform = `translate(${x - kw / 2}px, ${y - kh}px) scale(${sc})`; }
@@ -1492,6 +1531,73 @@ function endLeave(){
   kamel.classList.remove('walking', 'talk', 'faceR'); kBubble.textContent = HELLO; door.classList.remove('lit');
   tractor.classList.add('driving'); onScroll();
 }
+
+/* ===== Ride controls ===== */
+(() => {
+  const panel = document.getElementById('ride'), act = document.getElementById('rideAct'), act2 = document.getElementById('rideAct2');
+  const pp = document.getElementById('ridePP'), slow = document.getElementById('rideSlow'), fast = document.getElementById('rideFast'), spd = document.getElementById('rideSpd');
+  const st7 = document.getElementById('stop7');
+  let si = 0, shown = '';
+  const setSpeed = i => { si = Math.max(0, Math.min(SPEEDS.length - 1, i)); ride.speed = SPEEDS[si]; spd.textContent = ride.speed + '×'; slow.disabled = si === 0; fast.disabled = si === SPEEDS.length - 1; };
+  const setPaused = v => { ride.paused = v; panel.classList.toggle('paused', v); pp.setAttribute('aria-label', v ? 'Play' : 'Pause'); ride.last = performance.now(); };
+  const ACTS = {
+    hop:  ['👋 Hop out and say hi', ''],
+    back: ['🚜 Back to the tractor', ''],
+    end:  ['🍎 Play the apple game', '↺ Ride again'],
+  };
+  function show(need){
+    if (need === shown) return; shown = need;
+    const [a, b] = ACTS[need] || ['', ''];
+    act.hidden = !a; act.textContent = a; act2.hidden = !b; act2.textContent = b;
+    if (a) { act.style.animation = 'none'; void act.offsetWidth; act.style.animation = ''; }
+  }
+  function start(){
+    if (!ride.on) { ride.on = true; panel.hidden = false; setSpeed(si); requestAnimationFrame(step); }
+    setPaused(false); ride.last = performance.now();
+  }
+  function step(now){
+    if (!ride.on) return;
+    const dt = Math.min(64, now - ride.last) / 1000; ride.last = now;
+    let need = '';
+    const maxY = document.documentElement.scrollHeight - innerHeight;
+    if (endOn) need = 'end';
+    else if (usOn && !usBusy) need = 'back';
+    else if (!usOn && !usBusy && kProg >= 1 && !usDone && !ride.hop && targetS >= s7() - 2 && st7.getBoundingClientRect().bottom > innerHeight * .45) need = 'hop';
+    if (!ride.paused && !need) {
+      if (kTarget < 1) kNudge(K_RANGE * dt * ride.speed / 2.4);          // Kamel walks over and climbs in
+      else if (kProg < 1 || usBusy || holding()) {}                       // climbing in / walking back
+      else if (now < ride.wait || Math.abs(targetS - curS) > 140) {}     // reading a comment, or the tractor catching up
+      else if (scrollY < maxY - 1) {
+        const top = Math.min(maxY, scrollY + RIDE_PX * ride.speed * dt);
+        scrollTo({ top, behavior: 'instant' });
+        if (ride.hop && usDone) ride.hop = false;
+      }
+    }
+    show(need);
+    requestAnimationFrame(step);
+  }
+  document.getElementById('rideStart').addEventListener('click', () => { start(); });
+  pp.addEventListener('click', () => setPaused(!ride.paused));
+  slow.addEventListener('click', () => setSpeed(si - 1));
+  fast.addEventListener('click', () => setSpeed(si + 1));
+  act.addEventListener('click', () => {
+    if (shown === 'hop') { ride.hop = true; onScroll(); }
+    else if (shown === 'back') { usDone = true; usLeave(); ride.wait = performance.now() + 600; }
+    else if (shown === 'end') { setPaused(true); document.getElementById('game').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    show('');
+  });
+  act2.addEventListener('click', () => { if (shown === 'end') { setSpeed(0); scrollTo({ top: 0, behavior: 'instant' }); usDone = false; ride.hop = false; ride.wait = performance.now() + 1500; setPaused(false); show(''); } });
+  // using the page by hand pauses the ride (press play to carry on)
+  addEventListener('wheel', e => { if (ride.on && !ride.paused && e.isTrusted && !e.ctrlKey) setPaused(true); }, { passive: true });
+  addEventListener('touchmove', e => { if (ride.on && !ride.paused && e.isTrusted) setPaused(true); }, { passive: true });
+  addEventListener('keydown', e => {
+    if (!ride.on || (e.target.closest && e.target.closest('input,textarea,button,dialog,canvas'))) return;
+    if (e.key === ' ') { e.preventDefault(); e.stopImmediatePropagation(); setPaused(!ride.paused); }
+    else if (e.key === 'ArrowRight') setSpeed(si + 1);
+    else if (e.key === 'ArrowLeft') setSpeed(si - 1);
+    else if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End'].includes(e.key) && !ride.paused) setPaused(true);
+  }, true);
+})();
 
 /* ===== Short scroll pause so a comment can be read ===== */
 let holdUntil = 0, softUntil = 0, holdFreeze = () => {};
